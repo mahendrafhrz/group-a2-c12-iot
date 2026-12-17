@@ -1,0 +1,35 @@
+{
+  "model": "LogisticRegression",
+  "seed": 20262027,
+  "per_batch": [
+    {
+      "batch_uji": 8,
+      "jarak_batch": 1,
+      "n_sampel": 294,
+      "macro_f1": 0.8837,
+      "balanced_acc": 0.8886,
+      "akurasi": 0.915
+    },
+    {
+      "batch_uji": 9,
+      "jarak_batch": 2,
+      "n_sampel": 470,
+      "macro_f1": 0.7243,
+      "balanced_acc": 0.7751,
+      "akurasi": 0.7362
+    },
+    {
+      "batch_uji": 10,
+      "jarak_batch": 3,
+      "n_sampel": 3600,
+      "macro_f1": 0.7233,
+      "balanced_acc": 0.7244,
+      "akurasi": 0.7244
+    }
+  ],
+  "gabungan_B8_B10": {
+    "macro_f1": 0.74,
+    "balanced_acc": 0.7392,
+    "akurasi": 0.7385
+  }
+}

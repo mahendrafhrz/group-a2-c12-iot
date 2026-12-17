@@ -1,0 +1,5 @@
+seed: 20262027
+raw_dir: "data/raw"
+batch_latih_awal: [1, 2, 3, 4, 5, 6, 7]
+batch_uji_akhir: [8, 9, 10]
+model_dir: "hasil"
