@@ -1,0 +1,14 @@
+[target.xtensa-esp32s3-none-elf]
+runner = "espflash flash --monitor --port COM11"
+
+[env]
+ESP_LOG = "INFO"
+
+[build]
+rustflags = [
+  "-C", "link-arg=-Tlinkall.x",
+]
+target = "xtensa-esp32s3-none-elf"
+
+[unstable]
+build-std = ["core"]

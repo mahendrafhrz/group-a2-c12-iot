@@ -1,0 +1,4 @@
+batch_uji,jarak_batch,n_sampel,macro_f1,balanced_acc,akurasi
+8,1,294,0.8837,0.8886,0.915
+9,2,470,0.7243,0.7751,0.7362
+10,3,3600,0.7233,0.7244,0.7244
