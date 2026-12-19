@@ -6,7 +6,7 @@
 - DOI: 10.24432/C5MK6M
 - Lisensi: CC BY 4.0
 - Donatur: Vergara
-- Tanggal unduh: 16-12-2026
+- Tanggal unduh: 16 Desember 2026 (perkiraan, dari waktu berkas zip di D:\IoT minggu akhir)
 
 ## K2. Berkas dan hash
 - Arsip asal: gas+sensor+array+drift+dataset+at+different+concentrations (1).zip
@@ -24,7 +24,7 @@
 - Target: kelas (label 1 sampai 6)
 - Pengelompokan: batch (B1 sampai B10)
 - Konsentrasi: tidak dipakai sebagai target pada P2
-- Pemetaan label 1 sampai 6 ke nama gas: [ISI, cek di laman UCI, jangan dari ingatan]
+- Pemetaan label 1 sampai 6 ke nama gas: - Pemetaan kode kelas ke nama gas: 1 Etanol, 2 Etilena, 3 Amonia, 4 Asetaldehida, 5 Aseton, 6 Toluena. [PERLU VERIFIKASI] Sumber: keterangan di laman UCI DOI 10.24432/C5MK6M. Belum dikonfirmasi oleh dosen. Jumlah sampel per kelas di B1 dan B2 (K5) tidak sesuai urutan ini, dan rentang konsentrasi maksimum kelas 4 dan 6 juga tidak sesuai (lihat K8).
 
 ## K5. Distribusi kelas per batch
 | Batch | k1 | k2 | k3 | k4 | k5 | k6 |
