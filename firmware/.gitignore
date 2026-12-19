@@ -1,2 +1,3 @@
 /target
 src/mqtt_secret.rs
+src/wifi_secret.rs
