@@ -1,629 +1,109 @@
-# E-Nose IoT System - Group A2-C12
+# IoT 5A Kelompok 2: Inferensi Sensor Gas di ESP32-S3 dan Telemetri MQTT
 
-<div align="center">
+Repositori tugas Mata Kuliah Teknologi IoT, Kelas 5A Kelompok 2, Departemen Teknik Instrumentasi, Institut Teknologi Sepuluh Nopember. Tugas yang dikerjakan adalah **P2** pada himpunan data **D2** (*Gas Sensor Array Drift Dataset at Different Concentrations*), yaitu klasifikasi enam gas dengan model yang diinferensikan di ESP32-S3 dan dikirim sebagai telemetri MQTT ke platform Kelas 5C.
 
-### Electronic Nose System for Coffee Quality Classification
-*Real-time sensor data acquisition, Edge Impulse ML inference, cloud backend, and monitoring dashboard*
+> **Status:** proyek ini belum selesai. Bagian yang sudah terbukti dan bagian yang belum dijelaskan di bawah. Setiap klaim memiliki berkas bukti di folder `hasil/`.
 
-[![Rust](https://img.shields.io/badge/Rust-1.70+-orange.svg)](https://www.rust-lang.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-blue.svg)](https://www.postgresql.org/)
-[![MQTT](https://img.shields.io/badge/MQTT-5.0-purple.svg)](https://mqtt.org/)
-[![ESP32](https://img.shields.io/badge/ESP32--S3-no--std-green.svg)](https://www.espressif.com/)
+## Anggota
 
-</div>
+| Nama | NRP | Peran |
+|---|---|---|
+| Natasya Tiara Regina | 2042241026 | Kartu data D2, protokol validasi, dokumentasi laporan |
+| Ghani Raihan Syakir | 2042241036 | Pelatihan dan kuantisasi model, firmware ESP32-S3, uji MQTT |
 
----
+Dosen pengampu: Ahmad Radhy, S.Si., M.Si.
 
-## 👥 Team Members
+## Status Milestone
 
-### Kelas A (Group 2)
-1. **Natasya Putri Regina** - `2042241026`
-2. **Ghani Raihan Syakir** - `2042241036`
+| Milestone | Status | Bukti |
+|---|---|---|
+| M1: Data dan lingkungan | Selesai, pemetaan label K4 `[PERLU VERIFIKASI]` | `data/kartu_data_D2.md`, `data/checksums.sha256` |
+| M2: Konfigurasi, manifes, dan kontrak | Manifes beku dan terverifikasi. Tanda tangan kontrak `[BELUM]` | `hasil/manifes_uji.json`, `kontrak/` |
+| M3: Pelatihan dan evaluasi | Selesai | `hasil/metrik_per_batch_m3.csv`, `hasil/model_P2.pkl` |
+| M4: Inferensi di ESP32-S3 | Selesai (100/100 cocok, T-INF-03 median 161 µs) | `hasil/waktu_inferensi.csv`, `hasil/log_t_inf_03.txt` |
+| M5: Telemetri MQTT | Sebagian (lihat bagian di bawah) | `firmware_uji/`, `hasil/` |
+| M6: OTA dan rollback | `[BELUM]` | - |
+| M7: Mode live | `[BELUM]` | - |
+| M8: Laporan dan arsip | Laporan disusun, belum final | `dok/laporan.tex` |
 
-### Kelas C (Group 12)
-3. **Evan Javier Firdausi Malik** - `2042241010`
-4. **Mahendra Dwi Fahreza** - `2042241023`
+## Data
 
----
+Himpunan data D2 diambil dari UCI Machine Learning Repository (DOI `10.24432/C5MK6M`, lisensi CC BY 4.0). Dataset terdiri dari 13.910 baris dengan 128 fitur, dibagi menjadi 10 batch menurut bulan pengambilan (36 bulan).
 
-## 📋 Project Overview
+Pembagian uji menggunakan protokol **Leave-One-Batch-Out arah maju**: model dilatih pada B1 sampai B7 dan diuji pada B8, B9, dan B10 secara terpisah, dengan jarak batch dan jarak bulan dilaporkan.
 
-This **E-Nose (Electronic Nose)** system is designed to classify coffee quality using multiple gas sensors and machine learning. 
+Pemetaan kode kelas 1 sampai 6 ke nama gas belum dikonfirmasi dan ditandai `[PERLU VERIFIKASI]` di `data/kartu_data_D2.md`.
 
-### 🎯 Key Components
+## Hasil Utama
 
-| Component | Technology | Description |
-|-----------|------------|-------------|
-| **Edge Device** | ESP32-S3 (no-std) | Sensor data collection + ML inference |
-| **ML Framework** | Edge Impulse | On-device coffee quality classification |
-| **Cloud Backend** | Rust + Actix-web | REST API & MQTT ingestion server |
-| **Database** | PostgreSQL | Persistent data storage |
-| **Dashboard** | HTML/JS/Chart.js | Real-time monitoring & analytics |
-| **Communication** | MQTT | Low-latency sensor data streaming |
-| **Deployment** | Railway + Docker | Cloud-hosted production environment |
+**Model (Python):** Macro-F1 per batch uji 0,8837 (B8), 0,7243 (B9), dan 0,7233 (B10). Rerata Macro-F1 antar-lipatan 0,7771. Dua run dengan seed yang sama menghasilkan keluaran identik. Sumber: `hasil/metrik_per_batch_m3.csv`.
 
-### ✨ Features
+**Inferensi di papan:** 100 vektor acuan cocok 100/100 antara ESP32-S3 dan Python. Waktu inferensi 1.000 pengulangan: median 161 µs, p95 175 µs, maksimum 229 µs. Firmware ini adalah firmware benchmark tanpa Wi-Fi (commit `51a14c0`).
 
-- 🔬 **Multi-sensor Integration** - DHT22 (temp/humidity) + 8× MQ gas sensors
-- 🧠 **Edge ML Inference** - Real-time classification on ESP32
-- ☁️ **Cloud Data Pipeline** - MQTT → Backend → Database → Dashboard
-- 📊 **Live Analytics** - Real-time charts and historical trends
-- 📄 **PDF Reports** - Downloadable analytical summaries
-- 🔄 **OTA Updates** - Remote ESP32 firmware deployment
+**Memori model:** bobot 1.820 byte, penyangga kerja 524 byte.
 
----
+## Telemetri MQTT (M5): Status Sebagian
 
-## 🏗️ System Architecture
+Yang sudah terbukti:
+- Pesan uji dari PC ke platform Kelas 5C (EMQX Cloud, TLS 8883) masuk ke basis data platform.
+- Pesan uji dari PC ke broker Mosquitto lokal (`10.225.238.171:1883`) diterima subscriber.
+- Papan ESP32-S3 tersambung Wi-Fi, TCP ke broker lokal, menerima CONNACK, dan mengirim PUBLISH QoS 0 (`firmware_uji/`).
 
-```mermaid
-graph TD
-    A[ESP32-S3 Device] -->|WiFi/MQTT| B[MQTT Broker<br/>broker.emqx.io]
-    B -->|Subscribe| C[Rust Backend<br/>Railway]
-    C -->|Store| D[(PostgreSQL<br/>Database)]
-    C -->|REST API| E[Web Dashboard]
-    
-    F[DHT22 Sensor] -->|I2C| A
-    G[8× MQ Sensors] -->|ADC| A
-    H[Edge Impulse Model] -->|Inference| A
-    
-    E -->|Analytics| I[📊 Charts]
-    E -->|Export| J[📄 PDF Report]
-    E -->|Upload| K[🔄 OTA Firmware]
-    
-    style A fill:#4CAF50
-    style C fill:#FF9800
-    style D fill:#2196F3
-    style E fill:#9C27B0
-```
+Yang belum terbukti:
+- Pesan dari papan ke platform Kelas 5C melalui TLS. Jembatan Mosquitto ke EMQX gagal pada jabat tangan TLS.
+- Klien TLS di ESP32-S3. Pustaka `embedded-tls` 0.17 membutuhkan `ring`, yang tidak mendukung target Xtensa. Versi 0.19 membutuhkan stack generasi baru yang belum selesai.
+- PUBLISH QoS 1 dengan PUBACK.
 
-### Data Flow Pipeline
+## Struktur Repositori
 
 ```
-Sensors → ESP32 Inference → MQTT Publish → Backend Ingestion → PostgreSQL Storage → Dashboard Visualization
+data/        Kartu data D2 dan checksum (data mentah tidak di-commit)
+src/         Skrip Python: muat, latih, evaluasi, ekspor ke Rust
+hasil/       Keluaran pengujian (metrik, log, CSV, manifes)
+firmware/    Firmware benchmark M4 (tanpa Wi-Fi), jangan diubah
+firmware_uji/ Firmware uji telemetri M5 (Wi-Fi, TCP, MQTT lokal)
+kontrak/     Kontrak MQTT dan OTA v1.0 (draf, tanda tangan [BELUM])
+dok/         Laporan LaTeX dan gambar bukti
 ```
 
----
+## Cara Menjalankan
 
-## 🗂️ Repository Structure
-
-```
-group-a2-c12-iot/
-└── enose-backend-12c/          # Cloud Backend & Dashboard
-    ├── src/                    # Rust source code
-    │   ├── main.rs            # API server & MQTT worker
-    │   ├── db.rs              # Database operations
-    │   ├── models.rs          # Data structures
-    │   └── ...
-    ├── dashboard.html          # Web monitoring interface
-    ├── Cargo.toml              # Rust dependencies
-    ├── Dockerfile              # Container deployment
-    ├── enose.db                # SQLite database (dev)
-    ├── CREDENTIALS.txt         # Deployment credentials
-    └── Raw Data Kopi Rafi/     # Training dataset
-        ├── high_grade/         # High quality samples
-        └── low_grade/          # Low quality samples
-```
-
----
-
-## 🚀 Quick Start
-
-### 📦 Prerequisites
+### Python
 
 ```bash
-# Required
-✓ Rust 1.70+ and Cargo
-✓ PostgreSQL 15+ (production) or SQLite (development)
-✓ MQTT broker access (default: broker.emqx.io)
-
-# Optional
-○ Docker (for containerized deployment)
-○ ESP32-S3 with USB-C cable (for firmware development)
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install numpy pandas scikit-learn pyyaml
+python src/muat.py
+python src/metrik_per_batch_m3.py
 ```
 
-### 🛠️ Installation
+Data mentah harus diletakkan di `data/raw/` (`batch1.dat` sampai `batch10.dat`). Verifikasi hash dengan `data/checksums.sha256`.
 
-**1. Clone the repository**
-```bash
-git clone https://github.com/mahendrafhrz/group-a2-c12-iot.git
-cd group-a2-c12-iot/enose-backend-12c
-```
+### Firmware (Rust, ESP32-S3)
 
-**2. Configure environment**
-```bash
-cp .env.example .env
-# Edit .env with your database and MQTT settings
-```
-
-**3. Run the backend**
-```bash
-cargo run --release
-```
-
-**4. Access the dashboard**
-```
-🌐 http://localhost:8080/dashboard
-```
-
----
-
-## 📡 API Reference
-
-### Endpoints
-
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| `GET` | `/health` | Health check status | - |
-| `GET` | `/dashboard` | Web dashboard UI | - |
-| `GET` | `/api/v1/measurements` | Retrieve all measurements | - |
-| `POST` | `/api/v1/measurements` | Submit new measurement data | - |
-| `GET` | `/api/v1/analytics/summary` | Get aggregated analytics | - |
-| `GET` | `/api/v1/reports/analytics.pdf` | Download PDF report | - |
-
-### 📤 Example: Submit Measurement
-
-**Request**
-```bash
-curl -X POST http://localhost:8080/api/v1/measurements \
-  -H "Content-Type: application/json" \
-  -d '{
-    "device_id": "esp32s3-001",
-    "temperature": 28.5,
-    "humidity": 65.2,
-    "confidence": 0.89,
-    "predicted_class": "high_grade",
-    "sensor_data": [0.45, 0.32, 0.78, 0.91, 0.56, 0.67, 0.43, 0.88]
-  }'
-```
-
-**Response**
-```json
-{
-  "status": "success",
-  "id": 1234,
-  "timestamp": "2026-09-28T13:45:30Z"
-}
-```
-
----
-
-## 🔌 MQTT Configuration
-
-### Connection Settings
-
-| Parameter | Value | Description |
-|-----------|-------|-------------|
-| **Broker** | `broker.emqx.io` | Public MQTT broker |
-| **Port** | `1883` | TCP (no TLS) |
-| **Protocol** | MQTT 3.1.1 | Standard MQTT |
-| **Topic** | `enose/measurements` | Configurable via env |
-| **QoS** | `1` | At least once delivery |
-| **Authentication** | None | Public broker (no credentials) |
-
-### 📨 Message Format
-
-**Topic:** `enose/measurements`
-
-**Payload (JSON):**
-```json
-{
-  "device_id": "esp32s3-001",
-  "temperature": 28.5,
-  "humidity": 65.2,
-  "confidence": 0.89,
-  "predicted_class": "high_grade",
-  "sensor_data": [0.45, 0.32, 0.78, 0.91, 0.56, 0.67, 0.43, 0.88],
-  "timestamp": "2026-09-28T13:45:30Z"
-}
-```
-
-> **Note:** ESP32 publishes to this topic after each inference cycle. Backend subscribes and ingests automatically.
-
----
-
-## 🌐 Cloud Deployment
-
-### Railway (Production)
-
-**🔗 Live Dashboard:** [`https://enose-cloud-backend-production-facd.up.railway.app/dashboard`](https://enose-cloud-backend-production-facd.up.railway.app/dashboard)
-
-#### Environment Variables
-
-```env
-# Database
-DATABASE_URL=postgres://user:password@host:5432/enose
-
-# MQTT Settings
-MQTT_ENABLED=true
-MQTT_BROKER=broker.emqx.io
-MQTT_PORT=1883
-MQTT_TOPIC=enose/measurements
-MQTT_USERNAME=
-MQTT_PASSWORD=
-MQTT_TLS=false
-
-# Server
-HOST=0.0.0.0
-PORT=8080
-```
-
-### 🐳 Docker Deployment
-
-**Build image:**
-```bash
-docker build -t enose-backend:latest .
-```
-
-**Run container:**
-```bash
-docker run -d \
-  --name enose-backend \
-  -p 8080:8080 \
-  -e DATABASE_URL="postgres://user:pass@host:5432/enose" \
-  -e MQTT_ENABLED=true \
-  -e MQTT_BROKER=broker.emqx.io \
-  enose-backend:latest
-```
-
-**Docker Compose:**
-```yaml
-version: '3.8'
-services:
-  backend:
-    build: .
-    ports:
-      - "8080:8080"
-    environment:
-      DATABASE_URL: postgres://user:pass@db:5432/enose
-      MQTT_ENABLED: "true"
-      MQTT_BROKER: broker.emqx.io
-    depends_on:
-      - db
-  
-  db:
-    image: postgres:15-alpine
-    environment:
-      POSTGRES_DB: enose
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: pass
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
-```
-
----
-
-## 📊 Dashboard Features
-
-<div align="center">
-
-| Feature | Description | Status |
-|---------|-------------|--------|
-| 📈 **Real-time Charts** | Live sensor data visualization | ✅ Active |
-| 🎯 **Classification Results** | ML confidence & predicted class | ✅ Active |
-| 📉 **Historical Trends** | Time-series analysis | ✅ Active |
-| 📊 **Analytics Summary** | Accuracy metrics & statistics | ✅ Active |
-| 📄 **PDF Export** | Downloadable reports | ✅ Active |
-| 🔄 **OTA Update UI** | Firmware binary upload | 🚧 Planned |
-
-</div>
-
-### Dashboard Sections
-
-1. **Live Monitoring**
-   - Real-time temperature & humidity
-   - 8-channel gas sensor readings
-   - Classification confidence scores
-
-2. **Analytics Panel**
-   - Total samples processed
-   - Classification accuracy
-   - High/Low grade distribution
-   - Confidence trends over time
-
-3. **Data Management**
-   - Filter by date range
-   - Search by device ID
-   - Export to CSV/PDF
-   - Historical data viewer
-
----
-
-## 🔧 ESP32 Firmware
-
-### Hardware Configuration
-
-| Component | Model | Interface | Purpose |
-|-----------|-------|-----------|---------|
-| **MCU** | ESP32-S3 | - | Main controller |
-| **Temp/Humidity** | DHT22 | I2C | Environmental sensing |
-| **Gas Sensors** | 8× MQ Series | ADC | Coffee aroma detection |
-| **WiFi** | Built-in | 802.11 b/g/n | MQTT communication |
-
-### Firmware Features
-
-- ⚡ **no-std Environment** - Bare-metal Rust for optimal performance
-- 🧠 **Edge Impulse Integration** - On-device ML inference
-- 📡 **MQTT Client** - Real-time data streaming
-- 🔄 **OTA Support** - Remote firmware updates
-- 💾 **Local Buffering** - Handles network interruptions
-
-> **Note:** ESP32 firmware source code is maintained in separate `lancar-esp32-no-std` folder (not included in this repository).
-
----
-
-## 📈 Data Flow
-
-### Complete Pipeline
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         ESP32-S3 Device                         │
-│  ┌──────────┐  ┌──────────┐  ┌─────────────┐  ┌──────────┐   │
-│  │ Sensors  │→│  ADC/I2C │→│ Edge Impulse│→│   WiFi   │   │
-│  │ DHT22+MQ │  │  Reading │  │    Model    │  │   MQTT   │   │
-│  └──────────┘  └──────────┘  └─────────────┘  └──────────┘   │
-└─────────────────────────────────┬───────────────────────────────┘
-                                  │ JSON Payload
-                                  ↓
-                    ┌─────────────────────────┐
-                    │    MQTT Broker          │
-                    │   broker.emqx.io:1883   │
-                    └───────────┬─────────────┘
-                                │ Subscribe
-                                ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                     Rust Backend (Railway)                      │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐      │
-│  │   MQTT   │→│ Validator│→│ Database │→│  REST API│      │
-│  │  Worker  │  │  & Parser│  │  Insert  │  │  Handler │      │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────┘      │
-└─────────────────────────────────┬───────────────────────────────┘
-                                  │ PostgreSQL
-                                  ↓
-                        ┌────────────────────┐
-                        │   PostgreSQL DB    │
-                        │   measurements     │
-                        └──────────┬─────────┘
-                                   │ Query
-                                   ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                      Web Dashboard                              │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐      │
-│  │  Fetch   │→│  Chart   │  │ Analytics│  │   PDF    │      │
-│  │   Data   │  │  Update  │  │  Summary │  │  Export  │      │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────┘      │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### Sequence Diagram
-
-```mermaid
-sequenceDiagram
-    participant ESP as ESP32-S3
-    participant Broker as MQTT Broker
-    participant Backend as Rust Backend
-    participant DB as PostgreSQL
-    participant Dashboard as Web Dashboard
-    
-    ESP->>ESP: Read sensors
-    ESP->>ESP: ML Inference
-    ESP->>Broker: Publish (JSON)
-    Broker->>Backend: Forward message
-    Backend->>Backend: Validate & parse
-    Backend->>DB: INSERT measurement
-    DB-->>Backend: Confirm
-    Dashboard->>Backend: GET /api/v1/measurements
-    Backend->>DB: SELECT latest
-    DB-->>Backend: Return rows
-    Backend-->>Dashboard: JSON response
-    Dashboard->>Dashboard: Update charts
-```
-
----
-
-## 🛠️ Development
-
-### Database Schema
-
-```sql
-CREATE TABLE measurements (
-    id              SERIAL PRIMARY KEY,
-    device_id       VARCHAR(50) NOT NULL,
-    temperature     REAL,
-    humidity        REAL,
-    confidence      REAL,
-    predicted_class VARCHAR(50),
-    sensor_data     JSONB,
-    timestamp       TIMESTAMPTZ DEFAULT NOW(),
-    
-    INDEX idx_device_timestamp (device_id, timestamp),
-    INDEX idx_predicted_class (predicted_class)
-);
-```
-
-### Build Commands
+Prasyarat: toolchain `esp` (`espup`), `espflash`, dan papan dalam download mode (tahan BOOT, tekan RST, lepas BOOT).
 
 ```bash
-# 🏃 Run development server
-cargo run
-
-# 🔨 Build for production
-cargo build --release
-
-# 🧪 Run tests
-cargo test
-
-# 📋 Format code
-cargo fmt
-
-# 🔍 Lint with Clippy
-cargo clippy
-
-# 📦 Check dependencies
-cargo tree
-
-# 🧹 Clean build artifacts
-cargo clean
+cd firmware_uji
+cargo +esp build --release
+cargo +esp run --release
 ```
 
-### Project Structure
+Kredensial Wi-Fi dan MQTT disimpan di `src/wifi_secret.rs` dan `src/mqtt_secret.rs`. Kedua berkas ini **tidak di-commit** dan harus dibuat secara lokal. Format ada di bagian Keamanan.
 
-```
-enose-backend-12c/
-├── src/
-│   ├── main.rs              # Entry point, server setup
-│   ├── api/                 # REST API handlers
-│   │   ├── measurements.rs  # Measurement endpoints
-│   │   ├── analytics.rs     # Analytics endpoints
-│   │   └── reports.rs       # PDF generation
-│   ├── mqtt/                # MQTT client & worker
-│   │   ├── client.rs        # Connection handling
-│   │   └── handler.rs       # Message processing
-│   ├── db/                  # Database layer
-│   │   ├── models.rs        # Data structures
-│   │   └── queries.rs       # SQL operations
-│   └── utils/               # Utilities
-│       ├── config.rs        # Environment configuration
-│       └── logger.rs        # Logging setup
-├── dashboard.html           # Web dashboard
-├── Cargo.toml              # Dependencies
-├── Dockerfile              # Container image
-├── .env.example            # Environment template
-└── README.md               # This file
-```
+## Keamanan
 
----
+- Berkas `src/wifi_secret.rs` dan `src/mqtt_secret.rs` diabaikan Git lewat `.gitignore`. Jangan pernah menambahkannya ke commit.
+- Kredensial broker tidak boleh dibagikan di chat, grup, atau repositori.
+- Pesan uji diberi tanda `"synthetic": true` dan tidak dihitung sebagai data pengukuran.
 
-## 🤝 Contributing
+## Kontrak
 
-### For Team Members
+Topik dan muatan MQTT mengikuti `iot5/{tenant}/{device_id}/{kategori}/{subtopik}` dengan tenant `g02-g12` dan device `g02-b01`. Kontrak lengkap ada di `kontrak/kontrak_mqtt_v1.0.md` dan `kontrak/kontrak_ota_v1.0.md`. Kontrak dinyatakan beku oleh Kelas 5C; tanda tangan Kelas 5A dan dosen pengampu belum dilengkapi.
 
-1. **Create feature branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
+## Lisensi dan Atribusi
 
-2. **Make changes and test**
-   ```bash
-   cargo test
-   cargo fmt
-   cargo clippy
-   ```
+Dataset D2: Vergara et al. (UCI Machine Learning Repository), CC BY 4.0. Lihat `data/kartu_data_D2.md` untuk atribusi lengkap.
 
-3. **Commit with descriptive messages**
-   ```bash
-   git add .
-   git commit -m "feat: add sensor calibration endpoint"
-   ```
-
-4. **Push and create Pull Request**
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-
-5. **Request review** from at least one team member
-
-### Commit Message Convention
-
-```
-feat: new feature
-fix: bug fix
-docs: documentation update
-style: formatting changes
-refactor: code restructuring
-test: add/update tests
-chore: maintenance tasks
-```
-
----
-
-## � Documentation
-
-- **API Documentation:** `/api/docs` (Swagger UI)
-- **Architecture Diagram:** See [System Architecture](#-system-architecture)
-- **Deployment Guide:** See [Cloud Deployment](#-cloud-deployment)
-- **ESP32 Setup:** Refer to `lancar-esp32-no-std` folder
-- **Edge Impulse Project:** [Contact team for access]
-
----
-
-## 🐛 Troubleshooting
-
-<details>
-<summary><b>MQTT connection refused</b></summary>
-
-**Problem:** Backend cannot connect to MQTT broker
-
-**Solutions:**
-- Check `MQTT_BROKER` and `MQTT_PORT` in `.env`
-- Verify broker is accessible: `telnet broker.emqx.io 1883`
-- Ensure firewall allows outbound MQTT connections
-- Try alternative public broker (e.g., `test.mosquitto.org`)
-</details>
-
-<details>
-<summary><b>Database connection error</b></summary>
-
-**Problem:** `DATABASE_URL` invalid or unreachable
-
-**Solutions:**
-- Verify PostgreSQL is running: `pg_isready`
-- Check connection string format
-- Ensure database `enose` exists
-- For Railway: check environment variables in dashboard
-</details>
-
-<details>
-<summary><b>ESP32 not sending data</b></summary>
-
-**Problem:** No measurements appearing in dashboard
-
-**Solutions:**
-- Check ESP32 serial output for errors
-- Verify WiFi credentials are correct
-- Confirm MQTT topic matches backend subscription
-- Check ESP32 is powered and sensors are connected
-- Review firmware logs for connection issues
-</details>
-
----
-
-## 📞 Contact
-
-For questions, issues, or collaboration:
-
-- **Project Repository:** [github.com/mahendrafhrz/group-a2-c12-iot](https://github.com/mahendrafhrz/group-a2-c12-iot)
-- **Team Communication:** University email or group channels
-- **Issues:** Use GitHub Issues for bug reports and feature requests
-
----
-
-## 📄 License
-
-This project is developed for **academic purposes** as part of IoT coursework at Politeknik Elektronika Negeri Surabaya (PENS).
-
-**Course:** Internet of Things  
-**Academic Year:** 2026  
-**Semester:** [Specify semester]
-
----
-
-<div align="center">
-
-**Made with ❤️ by Group A2-C12**
-
-[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
-[![ESP32](https://img.shields.io/badge/Powered%20by-ESP32--S3-green?style=for-the-badge&logo=espressif)](https://www.espressif.com/)
-[![MQTT](https://img.shields.io/badge/Protocol-MQTT-purple?style=for-the-badge&logo=mqtt)](https://mqtt.org/)
-
-**⭐ Star this repo if you find it useful!**
-
-</div>
-
----
-
-**Last Updated:** September 28, 2026  
-**Version:** 1.0.0
+Kode di repositori ini dibuat untuk keperluan tugas kuliah.
