@@ -1,0 +1,78 @@
+% DIBANGKITKAN / DIEKSTRAK DARI HASIL PENGUJIAN KELOMPOK 2 KELAS 5A (DATASET D2)
+% Angka hasil TIDAK diketik langsung di laporan.tex; seluruhnya dipanggil dari berkas ini.
+% Nilai yang belum diukur tetap ditandai [BELUM] atau [PERLU VERIFIKASI] sesuai aturan integritas I3/I6.
+
+% Identitas & metadata data D2
+\newcommand{\tglUnduhDdua}{16 Desember 2026 (\texttt{2026-12-16}, pukul 22:12 WIB)}
+\newcommand{\ukuranArsipDdua}{10.118.308 byte}
+\newcommand{\totalBarisDdua}{13.910}
+\newcommand{\selisihBarisDdua}{0}
+\newcommand{\jumlahFiturDdua}{128}
+\newcommand{\jumlahSensorDdua}{16}
+\newcommand{\jumlahKelasDdua}{6}
+\newcommand{\seedEksperimen}{20262027}
+
+% Jumlah baris per batch (hasil hitungan mandiri src/muat.py)
+\newcommand{\barisBsatu}{445}
+\newcommand{\barisBdua}{1.244}
+\newcommand{\barisBtiga}{1.586}
+\newcommand{\barisBempat}{161}
+\newcommand{\barisBlima}{197}
+\newcommand{\barisBenam}{2.300}
+\newcommand{\barisBtujuh}{3.613}
+\newcommand{\barisBdelapan}{294}
+\newcommand{\barisBsembilan}{470}
+\newcommand{\barisBsepuluh}{3.600}
+
+% Pembagian himpunan latih dan uji (terlihat pada manifes_uji.json)
+\newcommand{\barisLatihTotal}{9.546}
+\newcommand{\barisUjiTotal}{4.364}
+
+% Metrik M3 (hasil/metrik_P2.json)
+\newcommand{\fOneBdelapan}{0,8837}
+\newcommand{\fOneBsembilan}{0,7243}
+\newcommand{\fOneBsepuluh}{0,7233}
+\newcommand{\balAccBdelapan}{[PERLU VERIF.]}
+\newcommand{\balAccBsembilan}{[PERLU VERIF.]}
+\newcommand{\balAccBsepuluh}{[PERLU VERIF.]}
+\newcommand{\akurasiBdelapan}{[PERLU VERIF.]}
+\newcommand{\akurasiBsembilan}{[PERLU VERIF.]}
+\newcommand{\akurasiBsepuluh}{[PERLU VERIF.]}
+\newcommand{\baselineFOneBdelapan}{[PERLU VERIF.]}
+\newcommand{\baselineFOneBsembilan}{[PERLU VERIF.]}
+\newcommand{\baselineFOneBsepuluh}{[PERLU VERIF.]}
+
+% Metrik M4 (hasil ekspor & uji silang 100 vektor acuan)
+\newcommand{\cocokIdelapanPython}{100/100}
+\newcommand{\cocokIdelapanHost}{100/100}
+\newcommand{\cocokIdelapanPapan}{100/100}
+\newcommand{\cocokFtigaDuaPython}{99/100}
+\newcommand{\cocokFtigaDuaHost}{99/100}
+\newcommand{\cocokFtigaDuaPapan}{[PERLU VERIF.]}
+\newcommand{\waktuSeratusVektor}{16.511~$\mu$s}
+\newcommand{\waktuRataInferensi}{165~$\mu$s/inf.}
+\newcommand{\waktuMedianSeribu}{[BELUM]}
+\newcommand{\waktuPsembilanlimaSeribu}{[BELUM]}
+\newcommand{\waktuMaksSeribu}{[BELUM]}
+
+% Anggaran memori & kuantisasi (Tabel 7.2)
+\newcommand{\ukuranModelRs}{8.069~byte}
+\newcommand{\anggaranBobotByte}{[PERLU VERIF.]}
+\newcommand{\anggaranPenyanggaByte}{[PERLU VERIF.]}
+\newcommand{\anggaranWaktuMs}{[PERLU VERIF.]}
+\newcommand{\ukuranBobotByte}{[BELUM]}
+\newcommand{\ukuranPenyanggaByte}{[BELUM]}
+\newcommand{\selisihMaksKeluaran}{[PERLU VERIF.]}
+\newcommand{\ambangSelisih}{[PERLU VERIF.]}
+
+% Versi perangkat lunak tercatat
+\newcommand{\verNumpy}{2.5.5}
+\newcommand{\verPandas}{3.1.2}
+\newcommand{\verPyyaml}{6.0.5}
+\newcommand{\verSklearn}{1.10.0}
+\newcommand{\verScipy}{1.18.1}
+\newcommand{\verEspBacktrace}{0.14.2}
+\newcommand{\verEspPrintln}{0.12.0}
+\newcommand{\verEmbassyExec}{0.6.3}
+\newcommand{\verEmbassyTime}{0.3.2}
+\newcommand{\verEspflash}{4.7.0}
