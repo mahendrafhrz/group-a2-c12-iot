@@ -179,7 +179,7 @@ Waktu inferensi di \textit{board}, median / p95 ($\mu$s) & \InfMedianUs{} / \Inf
 
 \section{Arsitektur Sistem Keseluruhan}
 \label{sec:ars-keseluruhan}
-Sistem P2 terdiri atas dua sisi yang dipisahkan oleh broker MQTT (Gambar~\ref{fig:ars-keseluruhan}). Di sisi \textit{edge}, Kelas 5A melatih model regresi logistik pada data D2 di komputer, mengekspor bobotnya ke Rust dalam format INT8, lalu mengukur inferensinya pada ESP32-S3. Untuk komunikasi, Kelas 5A menyiapkan firmware terpadu Rust \textit{std} pada ESP32 \texttt{g02-b01} yang mem-\textit{publish} telemetri, status koneksi, dan status OTA.
+Sistem P2 terdiri atas dua sisi yang dipisahkan oleh broker MQTT (Gambar~\ref{fig:ars-keseluruhan}). Di sisi \textit{edge}, Kelas 5A melatih model regresi logistik pada data D2 di komputer dan mengekspor bobotnya ke Rust dalam format INT8. Sistem memakai satu perangkat, yaitu ESP32 \texttt{g02-b01}, dengan firmware Rust \textit{std} yang mem-\textit{publish} telemetri, status koneksi, dan status OTA.
 
 Di sisi \textit{cloud}, Kelas 5C menjalankan seluruh platform tanpa server lokal. Broker EMQX Cloud menerima pesan perangkat melalui TLS port 8883 dan membatasi topik dengan ACL. Layanan \texttt{iot\_project} di Railway Cloud menjalankan \textit{ingestion}, \textit{dashboard}, server OTA, dan \textit{pipeline} laporan M7. Data disimpan di Supabase Cloud. Pengguna dan dosen membuka \textit{dashboard} melalui \href{https://iotproject-production-512c39c2.up.railway.app/}{IoT Monitoring \& OTA Platform --- Class 5C} (\url{https://iotproject-production-512c39c2.up.railway.app/}).
 
@@ -199,16 +199,16 @@ Arah data berjalan dua jalur. Telemetri dan status mengalir dari perangkat ke br
   pp/.style={thick,{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}},
   k/.style={font=\scriptsize}]
 % ---------------- Kelas 5A
-\node (d2) [pc] at (-6.6,1.2) {Dataset D2\\B1--B10, 13.910 baris};
-\node (latih) [pc] at (-6.6,-0.6) {PC pelatihan (Python)\\LogReg B1--B7, uji B8--B10};
-\node (ekspor) [pc] at (-6.6,-2.4) {Ekspor bobot INT8\\\texttt{model.rs}};
-\node (s3) [dev] at (-6.6,-4.6) {ESP32-S3 (M4)\\\textit{benchmark} \textit{no\_std}};
-\node (esp) [dev, minimum width=3.4cm, minimum height=1.5cm] at (-2.5,-4.6) {\textbf{ESP32} \texttt{g02-b01}\\Rust \textit{std}, ESP-IDF\\inferensi, kontrak,\\OTA A/B};
+\node (d2) [pc] at (-7.0,0.9) {Dataset D2\\B1--B10, 13.910 baris};
+\node (latih) [pc] at (-7.0,-1.6) {PC pelatihan (Python)\\LogReg B1--B7,\\evaluasi B8--B10};
+\node (ekspor) [pc] at (-7.0,-4.6) {Ekspor bobot INT8\\\texttt{model.rs}, vektor acuan};
+\node (fw) [pc] at (-2.3,-1.0) {Build firmware Rust \textit{std}\\ESP-IDF 5.3.2\\\texttt{firmware\_esp32}};
+\node (esp) [dev, minimum width=3.4cm, minimum height=1.5cm] at (-2.3,-4.6) {\textbf{ESP32} \texttt{g02-b01}\\Rust \textit{std}, ESP-IDF\\inferensi, kontrak,\\OTA A/B};
 \draw [p] (d2) -- (latih);
 \draw [p] (latih) -- (ekspor);
-\draw [p] (ekspor) -- node[right, k] {\textit{flash}} (s3);
+\draw [p] (fw) -- node[right, k] {\textit{flash}} (esp);
 \begin{scope}[on background layer]
-\node (z5a) [draw=teal!70!black, very thick, rounded corners, fill=teal!4, fit=(d2)(latih)(ekspor)(s3)(esp), inner sep=0.35cm] {};
+\node (z5a) [draw=teal!70!black, very thick, rounded corners, fill=teal!4, fit=(d2)(latih)(ekspor)(fw)(esp), inner sep=0.35cm] {};
 \end{scope}
 \node [font=\small\bfseries, text=teal!70!black, anchor=north west] at (z5a.south west) {Kelas 5A --- Kelompok 2 (perangkat \textit{edge})};
 % ---------------- Cloud 5C
@@ -228,16 +228,16 @@ Arah data berjalan dua jalur. Telemetri dan status mengalir dari perangkat ke br
 \draw [pp] (rail) -- node[above, k] {SQL (SSL)} (supa);
 \draw [p] (supa) -- node[right, k] {\textit{query} M7} (pdf);
 \draw [p] (user) -- node[right, k, align=left] {HTTPS\\\href{https://iotproject-production-512c39c2.up.railway.app/}{\texttt{iotproject-production-512c39c2.up.railway.app}}} (rail);
-\draw [p, dashed] (esp.north) |- node[above, k, pos=0.78, align=center] {biner \texttt{.bin}\\ke \textit{registry}} (rail.west);
+\draw [p, dashed] (fw.east) -- node[above, k, align=center, pos=0.62] {\texttt{.bin} ke\\\textit{registry}} (fw.east -| rail.west);
 \end{tikzpicture}}
-\caption{Arsitektur sistem keseluruhan P2. Kelas 5A menyiapkan model D2 dan firmware perangkat; Kelas 5C menjalankan platform di \textit{cloud}. Perangkat mem-\textit{publish} \texttt{telemetry}, \texttt{state/online}, \texttt{ota/status}, dan \texttt{ota/ack}, serta menerima \texttt{ota/offer} dan \texttt{ota/chunk}. Kedua kelas hanya terhubung melalui broker MQTT sesuai kontrak v1.0 (Bab~\ref{bab:kontrak}). Platform dapat diakses di \href{https://iotproject-production-512c39c2.up.railway.app/}{IoT Monitoring \& OTA Platform --- Class 5C}.}
+\caption{Arsitektur sistem keseluruhan P2 dengan satu perangkat, ESP32 \texttt{g02-b01}. Kelas 5A melatih model D2 di PC dan membangun firmware perangkat; Kelas 5C menjalankan platform di \textit{cloud}. Perangkat mem-\textit{publish} \texttt{telemetry}, \texttt{state/online}, \texttt{ota/status}, dan \texttt{ota/ack}, serta menerima \texttt{ota/offer} dan \texttt{ota/chunk}. Kedua kelas hanya terhubung melalui broker MQTT sesuai kontrak v1.0 (Bab~\ref{bab:kontrak}). Platform dapat diakses di \href{https://iotproject-production-512c39c2.up.railway.app/}{IoT Monitoring \& OTA Platform --- Class 5C}.}
 \label{fig:ars-keseluruhan}
 \end{figure}
 
 
 \section{Arsitektur Kelas 5A (Perangkat \textit{Edge})}
 \label{sec:ars-5a}
-Arsitektur Kelas 5A memiliki dua jalur yang terpisah (Gambar~\ref{fig:ars-5a}). Jalur pertama menghasilkan model D2: data dibaca oleh \texttt{muat.py}, dinormalisasi dan dilatih pada B1--B7 oleh \texttt{latih.py}, dievaluasi pada B8--B10, lalu bobotnya dikuantisasi ke INT8 oleh \texttt{ekspor\_rust.py} untuk \textit{benchmark} pada ESP32-S3 (\textit{no\_std}, \texttt{esp-hal}). Jalur kedua adalah firmware terpadu ESP32 berbasis \texttt{esp-idf-svc} yang menangani Wi-Fi, SNTP, MQTT TLS, pembentukan \textit{payload} sesuai kontrak, dan agen OTA dengan partisi A/B (\texttt{ota\_0} dan \texttt{ota\_1}). Kedua jalur memakai \textit{input} yang berbeda, sehingga hasil komunikasi pada jalur kedua tidak membuktikan penerapan model D2 128 fitur. Rincian setiap tahap dibahas pada Bab~\ref{bab:5a}.
+Arsitektur Kelas 5A memiliki dua jalur yang terpisah (Gambar~\ref{fig:ars-5a}). Jalur pertama menghasilkan model D2: data dibaca oleh \texttt{muat.py}, dinormalisasi dan dilatih pada B1--B7 oleh \texttt{latih.py}, dievaluasi pada B8--B10, lalu bobotnya dikuantisasi ke INT8 oleh \texttt{ekspor\_rust.py} beserta 100 vektor acuan. Jalur kedua adalah firmware perangkat ESP32 \texttt{g02-b01} berbasis \texttt{esp-idf-svc} yang menangani Wi-Fi, SNTP, MQTT TLS, pembentukan \textit{payload} sesuai kontrak, dan agen OTA dengan partisi A/B (\texttt{ota\_0} dan \texttt{ota\_1}). Firmware perangkat saat ini memakai model demonstrasi empat kanal, sedangkan \textit{benchmark} inferensi model D2 128 fitur dilakukan terpisah pada tahap M4. Rincian setiap tahap dibahas pada Bab~\ref{bab:5a}.
 
 \begin{figure}[H]
 \centering
@@ -256,13 +256,13 @@ Arsitektur Kelas 5A memiliki dua jalur yang terpisah (Gambar~\ref{fig:ars-5a}). 
 \node (latih) [pc] at (7.6,0) {\texttt{latih.py}\\Scaler + LogReg};
 \node (eval) [pc] at (11.6,0) {Evaluasi B8--B10\\\texttt{metrik\_P2.json}};
 \node (eks) [pc] at (7.6,-2.0) {\texttt{ekspor\_rust.py}\\bobot INT8};
-\node (s3) [b, fill=green!15] at (11.6,-2.0) {ESP32-S3 (M4)\\\texttt{model.rs}, 1.000$\times$};
+\node (vek) [pc] at (11.6,-2.0) {\texttt{gen\_vektor\_rs.py}\\100 vektor acuan};
 \draw [p] (d2) -- (muat); \draw [p] (muat) -- (latih); \draw [p] (latih) -- (eval);
-\draw [p] (latih) -- (eks); \draw [p] (eks) -- node[above, k] {\textit{flash}} (s3);
+\draw [p] (latih) -- (eks); \draw [p] (eks) -- (vek);
 \begin{scope}[on background layer]
-\node (j1) [draw=teal!70!black, thick, dashed, rounded corners, fill=teal!3, fit=(d2)(muat)(latih)(eval)(eks)(s3), inner sep=0.3cm] {};
+\node (j1) [draw=teal!70!black, thick, dashed, rounded corners, fill=teal!3, fit=(d2)(muat)(latih)(eval)(eks)(vek), inner sep=0.3cm] {};
 \end{scope}
-\node [font=\small\bfseries, text=teal!70!black, anchor=south west] at (j1.north west) {Jalur 1: pelatihan model D2 dan \textit{benchmark} M4 (\textit{no\_std}, \texttt{esp-hal})};
+\node [font=\small\bfseries, text=teal!70!black, anchor=south west] at (j1.north west) {Jalur 1: pelatihan dan ekspor model D2 (PC, Python)};
 % Jalur 2
 \node (inf) [m] at (0.3,-5.2) {\texttt{inference.rs}\\\textit{replay} 4 kanal};
 \node (kon) [m] at (5.1,-5.2) {\texttt{kontrak.rs}\\JSON v1.0, \texttt{msg\_id}};
@@ -272,19 +272,19 @@ Arsitektur Kelas 5A memiliki dua jalur yang terpisah (Gambar~\ref{fig:ars-5a}). 
 \node (p0) [part] at (11.0,-6.95) {\texttt{ota\_0} (slot A) 0x20000};
 \node (p1) [part] at (11.0,-7.8) {\texttt{ota\_1} (slot B) 0x200000};
 \draw [p] (inf) -- node[above, k] {label} (kon);
-\draw [p] (kon) -- node[above, k] {\textit{payload}} (main);
+\draw [p] (kon) -- node[above, k] {payload} (main);
 \draw [pp] (ota) -- (nvs);
 \draw [pp] (main.south west) -- (ota.north east);
 \draw [p] ([yshift=-1.5mm]ota.east) -- node[below, k] {tulis slot pasif} ([yshift=-1.5mm]ota.east -| p1.west);
 \begin{scope}[on background layer]
 \node (j2) [draw=green!50!black, very thick, rounded corners, fill=green!3, fit=(inf)(kon)(main)(nvs)(ota)(p0)(p1), inner sep=0.3cm] {};
 \end{scope}
-\node [font=\small\bfseries, text=green!40!black, anchor=south west] at (j2.north west) {Jalur 2: ESP32 \texttt{g02-b01}, firmware terpadu Rust \textit{std} / ESP-IDF 5.3.2};
+\node [font=\small\bfseries, text=green!40!black, anchor=south west] at (j2.north west) {Jalur 2: perangkat ESP32 \texttt{g02-b01}, firmware Rust \textit{std} / ESP-IDF 5.3.2};
 \node (emqx) [b, fill=yellow!22, minimum height=1.6cm] at (17.2,-5.2) {\textbf{EMQX Cloud}\\(platform 5C)\\TLS :8883};
 \draw [p] ([yshift=3mm]main.east) -- node[above, k, pos=0.55] {\texttt{telemetry/*}, \texttt{state}} ([yshift=3mm]emqx.west);
 \draw [p] ([yshift=-3mm]emqx.west) -- node[below, k, pos=0.45] {\texttt{ota/offer}, \texttt{ota/chunk}} ([yshift=-3mm]main.east);
 \end{tikzpicture}}
-\caption{Arsitektur Kelas 5A. Jalur 1 menghasilkan model D2 dan mengukur inferensinya pada ESP32-S3. Jalur 2 adalah firmware ESP32 yang berkomunikasi dengan platform 5C; inferensinya memakai pola \textit{replay} empat kanal dengan model demonstrasi, bukan model D2 128 fitur (Bab~\ref{bab:5a}).}
+\caption{Arsitektur Kelas 5A dengan satu perangkat, ESP32 \texttt{g02-b01}. Jalur 1 melatih dan mengekspor model D2 di PC. Jalur 2 adalah firmware perangkat yang berkomunikasi dengan platform 5C; inferensinya memakai pola \textit{replay} empat kanal dengan model demonstrasi. \textit{Benchmark} model D2 tahap M4 dibahas pada Bab~\ref{bab:5a}.}
 \label{fig:ars-5a}
 \end{figure}
 
