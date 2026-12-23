@@ -67,7 +67,7 @@ Live: **[IoT Monitoring & OTA Platform — Class 5C](https://iotproject-producti
 
 Posisi 5C di sistem keseluruhan:
 
-![Arsitektur keseluruhan](../docs/arsitektur_keseluruhan.png)
+![Arsitektur keseluruhan](../docs/arsitektur_keseluruhan_v2.png)
 
 ---
 

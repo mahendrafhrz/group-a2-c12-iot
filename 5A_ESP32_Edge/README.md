@@ -56,11 +56,11 @@ Ada dua jalur firmware:
 
 ## Arsitektur
 
-![Arsitektur Kelas 5A](../docs/arsitektur_5a.png)
+![Arsitektur Kelas 5A](../docs/arsitektur_5a_v2.png)
 
 Posisi 5A di sistem keseluruhan:
 
-![Arsitektur keseluruhan](../docs/arsitektur_keseluruhan.png)
+![Arsitektur keseluruhan](../docs/arsitektur_keseluruhan_v2.png)
 
 ---
 
