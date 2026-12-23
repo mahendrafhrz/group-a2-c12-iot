@@ -1,4 +1,14 @@
 /.vscode
 /.embuild
 /target
+**/target/
 /Cargo.lock
+__pycache__/
+*.py[cod]
+
+# kredensial dan biner (jangan di-commit)
+.env
+cfg.toml
+*.bin
+*.pem
+*.key
