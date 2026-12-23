@@ -1,0 +1,37 @@
+# Virtual environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & credentials (ATURAN EMAS: jangan pernah commit kredensial!)
+.env
+*.pem
+*.key
+*.crt
+konfigurasi.yaml
+platform/broker/passwd
+platform/broker/acl.conf
+
+# Runtime databases & binary artifacts
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Temporary LaTeX / build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+laporan_otomatis/templat/nilai.tex
+
+# ESP32 Rust std 5A firmware (build artifacts & local Wi-Fi/MQTT secrets)
+firmware_5a_rust/target/
+firmware_5a_rust/.embuild/
+firmware_5a_rust/cfg.toml

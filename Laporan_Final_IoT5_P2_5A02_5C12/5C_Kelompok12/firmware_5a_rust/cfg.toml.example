@@ -1,0 +1,28 @@
+# Salin berkas ini menjadi `cfg.toml` lalu isi kredensial Wi-Fi dan MQTT Anda.
+# JANGAN PERNAH commit `cfg.toml` ke Git!
+
+wifi_ssid = "GANTI_SSID_WIFI"
+wifi_password = "GANTI_PASSWORD_WIFI"
+
+# Broker EMQX Cloud Platform 5C (TLS 8883 wajib untuk cloud)
+mqtt_url = "mqtts://c4af829a.ala.asia-southeast1.emqxsl.com:8883"
+mqtt_username = "g02-b01"
+mqtt_password = "GANTI_PASSWORD_MQTT_DEVICE"
+
+# Identitas perangkat sesuai Kontrak 5A <-> 5C v1.0
+tenant = "g02-g12"
+device_id = "g02-b01"
+
+# Firmware version code (integer, harus naik setiap update OTA)
+fw_version_code = 10000
+
+# Mode awal: "live" (baca ADC1 GPIO32..35) atau "replay" (pola uji D2 6 gas tanpa sensor terpasang)
+mode = "replay"
+
+# false untuk data papan nyata; true hanya saat uji beban/simulasi sintetis
+synthetic = false
+
+# Interval & batas uji
+inference_interval_ms = 2000
+raw_interval_ms = 1000
+health_heartbeat_s = 60

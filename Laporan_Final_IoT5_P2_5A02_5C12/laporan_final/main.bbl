@@ -1,0 +1,96 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[kon(2026{\natexlab{a}})]{kontrak_mqtt_5c}
+{Kontrak Topik dan Muatan MQTT v1.0 (Kelas 5A dan 5C)}, 2026{\natexlab{a}}.
+\newblock Dokumen internal Milestone M2 Teknologi IoT.
+
+\bibitem[{gnuplot development team}()]{gnuplot_doc}
+{gnuplot development team}.
+\newblock gnuplot documentation.
+\newblock Diakses 2026-12-04.
+\newblock URL \url{http://www.gnuplot.info/documentation.html}.
+
+\bibitem[Vergara(2013)]{uci_d2}
+A.~Vergara.
+\newblock Gas sensor array drift dataset at different concentrations.
+\newblock UCI Machine Learning Repository, donasi 2013-10-22; lisensi CC BY
+  4.0; diakses 2026-12-16, 2013.
+\newblock URL
+  \url{https://archive.ics.uci.edu/dataset/270/gas+sensor+array+drift+dataset}.
+
+\bibitem[Vergara et~al.(2012)Vergara, Vembu, Ayhan, Ryan, Homer, and
+  Huerta]{vergara2012}
+A.~Vergara, S.~Vembu, T.~Ayhan, M.~A. Ryan, M.~L. Homer, and R.~Huerta.
+\newblock Chemical gas sensor drift compensation using classifier ensembles.
+\newblock \emph{Sensors and Actuators B: Chemical}, 166--167:\penalty0
+  320--329, 2012.
+
+\bibitem[Rodriguez-Lujan et~al.(2014)Rodriguez-Lujan, Fonollosa, Vergara,
+  Homer, and Huerta]{rodriguez2014}
+I.~Rodriguez-Lujan, J.~Fonollosa, A.~Vergara, M.~Homer, and R.~Huerta.
+\newblock On the calibration of sensor arrays for pattern recognition using the
+  minimal number of experiments.
+\newblock \emph{Chemometrics and Intelligent Laboratory Systems}, 130:\penalty0
+  123--134, 2014.
+
+\bibitem[{Espressif Systems}({\natexlab{a}})]{esphal}
+{Espressif Systems}.
+\newblock esp-hal: Bare-metal hardware abstraction layer for espressif devices.
+\newblock Dokumentasi resmi API; diakses 2026-12-04, {\natexlab{a}}.
+\newblock URL \url{https://docs.espressif.com/projects/rust/esp-hal/latest/}.
+
+\bibitem[{Espressif Systems}({\natexlab{b}})]{espidf_ota}
+{Espressif Systems}.
+\newblock Esp-idf programming guide: Over the air updates (ota) -- esp32-s3.
+\newblock Dokumentasi resmi versi stable; diakses 2026-12-04, {\natexlab{b}}.
+\newblock URL
+  \url{https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/ota.html}.
+
+\bibitem[{Espressif Systems}({\natexlab{c}})]{espidf_partition}
+{Espressif Systems}.
+\newblock Esp-idf programming guide: Partition tables -- esp32-s3.
+\newblock Dokumentasi resmi versi stable; diakses 2026-12-04, {\natexlab{c}}.
+\newblock URL
+  \url{https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/partition-tables.html}.
+
+\bibitem[{OASIS Open}(2019)]{mqtt5}
+{OASIS Open}.
+\newblock Mqtt version 5.0 -- oasis standard.
+\newblock Diakses 2026-12-04, 2019.
+\newblock URL \url{https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html}.
+
+\bibitem[Williams et~al.(2024)Williams, Kelley, et~al.]{gnuplot}
+Thomas Williams, Colin Kelley, et~al.
+\newblock {Gnuplot 6.0: An Interactive Plotting Program}.
+\newblock \url{http://www.gnuplot.info/}, 2024.
+
+\bibitem[{Tim Pengajar Teknologi IoT}(2026)]{panduan}
+{Tim Pengajar Teknologi IoT}.
+\newblock {Panduan Penugasan Teknologi IoT Kelas 5A dan 5C}, 2026.
+\newblock Dokumen penugasan semester gasal 2026/2027.
+
+\bibitem[kon(2026{\natexlab{b}})]{kontrak_ota_5c}
+{Kontrak Manifes dan Protokol OTA v1.0 (Kelas 5A dan 5C)}, 2026{\natexlab{b}}.
+\newblock Dokumen internal Milestone M2 Teknologi IoT.
+
+\bibitem[{Espressif Systems}(2024{\natexlab{a}})]{espidf_ota32}
+{Espressif Systems}.
+\newblock {Over The Air Updates (OTA), ESP-IDF Programming Guide v5.3.2
+  (ESP32)}.
+\newblock
+  \url{https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32/api-reference/system/ota.html},
+  2024{\natexlab{a}}.
+
+\bibitem[{Espressif Systems}(2024{\natexlab{b}})]{espidf_partisi}
+{Espressif Systems}.
+\newblock {Partition Tables, ESP-IDF Programming Guide v5.3.2 (ESP32)}.
+\newblock
+  \url{https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32/api-guides/partition-tables.html},
+  2024{\natexlab{b}}.
+
+\end{thebibliography}

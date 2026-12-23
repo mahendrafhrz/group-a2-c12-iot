@@ -1,0 +1,16 @@
+[build]
+target = "xtensa-esp32-espidf"
+# Gunakan path super pendek (tanpa spasi) agar terhindar dari batas MAX_PATH Windows pada esp-idf-sys
+target-dir = "D:\\t"
+
+[target.xtensa-esp32-espidf]
+linker = "ldproxy"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU = "esp32"
+ESP_IDF_VERSION = "v5.3.2"
+ESP_IDF_TOOLS_INSTALL_DIR = "custom:D:\\ei"

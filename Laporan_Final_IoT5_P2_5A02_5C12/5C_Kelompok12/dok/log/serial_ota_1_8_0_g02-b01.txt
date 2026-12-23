@@ -1,0 +1,167 @@
+I (886) wifi_init: WiFi RX IRAM OP enabled
+I (896) phy_init: phy_version 4840,02e0d70,Sep  2 2024,19:39:07
+I (986) wifi:mode : sta (44:1d:64:f7:d7:18)
+I (986) wifi:enable tsf
+I (986) iot5_5a_esp32: Menghubungkan ke Wi-Fi SSID 'semogaberkah'...
+I (3406) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+I (3406) wifi:state: init -> auth (0xb0)
+I (3416) wifi:state: auth -> assoc (0x0)
+I (3436) wifi:state: assoc -> run (0x10)
+I (3456) wifi:connected with semogaberkah, aid = 1, channel 6, BW20, bssid = ba:95:8c:f2:c2:c1
+I (3456) wifi:security: WPA2-PSK, phy: bgn, rssi: -14
+I (3466) wifi:pm start, type: 1
+
+I (3466) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (3476) wifi:<ba-add>idx:0 (ifx:0, ba:95:8c:f2:c2:c1), tid:0, ssn:0, winSize:64
+I (3476) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (3486) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4476) esp_netif_handlers: sta ip: 10.34.236.171, mask: 255.255.255.0, gw: 10.34.236.126
+I (4476) iot5_5a_esp32: Wi-Fi terhubung! IP=10.34.236.171
+I (4476) esp_idf_svc::sntp: Initializing
+I (4486) esp_idf_svc::sntp: Initialization complete
+I (8986) iot5_5a_esp32: SNTP UTC tersinkronisasi: 2026-12-21T08:11:37Z
+I (9906) esp-x509-crt-bundle: Certificate validated
+I (11086) iot5_5a_esp32: MQTT TLS terhubung (session_present=false)
+I (12006) iot5_5a_esp32: Inferensi label_idx=1 conf=0.289 latensi=276us
+I (15016) iot5_5a_esp32: Inferensi label_idx=3 conf=0.286 latensi=258us
+I (18026) iot5_5a_esp32: Inferensi label_idx=5 conf=0.395 latensi=295us
+I (21036) iot5_5a_esp32: Inferensi label_idx=1 conf=0.289 latensi=256us
+I (24046) iot5_5a_esp32: Inferensi label_idx=3 conf=0.286 latensi=259us
+I (27056) iot5_5a_esp32: Inferensi label_idx=5 conf=0.395 latensi=251us
+I (30066) iot5_5a_esp32: Inferensi label_idx=1 conf=0.289 latensi=257us
+I (33076) iot5_5a_esp32: Inferensi label_idx=3 conf=0.286 latensi=263us
+I (36086) iot5_5a_esp32: Inferensi label_idx=5 conf=0.395 latensi=252us
+I (39096) iot5_5a_esp32: Inferensi label_idx=1 conf=0.289 latensi=266us
+I (42106) iot5_5a_esp32: Inferensi label_idx=3 conf=0.286 latensi=593us
+I (44306) iot5_5a_esp32::ota: Menerima ota/offer campaign=cmp-85c24fb8fc target=1.8.0 (10800) size=1271520B chunks=621
+I (597076) esp_image: segment 0: paddr=00200020 vaddr=3f400020 size=3e278h (254584) map
+I (597166) esp_image: segment 1: paddr=0023e2a0 vaddr=3ff80000 size=00004h (     4)
+I (597166) esp_image: segment 2: paddr=0023e2ac vaddr=3ffb0000 size=01d6ch (  7532)
+I (597176) esp_image: segment 3: paddr=00240020 vaddr=400d0020 size=de278h (909944) map
+I (597506) esp_image: segment 4: paddr=0031e2a0 vaddr=3ffb1d6c size=026cch (  9932)
+I (597506) esp_image: segment 5: paddr=00320974 vaddr=40080000 size=15d48h ( 89416)
+I (597536) esp_image: segment 0: paddr=00200020 vaddr=3f400020 size=3e278h (254584) map
+I (597636) esp_image: segment 1: paddr=0023e2a0 vaddr=3ff80000 size=00004h (     4)
+I (597636) esp_image: segment 2: paddr=0023e2ac vaddr=3ffb0000 size=01d6ch (  7532)
+I (597646) esp_image: segment 3: paddr=00240020 vaddr=400d0020 size=de278h (909944) map
+I (597956) esp_image: segment 4: paddr=0031e2a0 vaddr=3ffb1d6c size=026cch (  9932)
+I (597966) esp_image: segment 5: paddr=00320974 vaddr=40080000 size=15d48h ( 89416)
+I (598056) iot5_5a_esp32::ota: OTA siap boot (campaign=cmp-85c24fb8fc), perangkat akan restart dalam 1.5 detik...
+I (599576) wifi:state: run -> init (0x0)
+I (599586) wifi:pm stop, total sleep time: 381902623 us / 596120855 us
+
+I (599586) wifi:<ba-del>idx:0, tid:0
+I (599586) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+E (599596) transport_base: poll_read select error 113, errno = Software caused connection abort, fd = 54
+E (599596) mqtt_client: Poll read error: 119, aborting connection
+I (599626) wifi:flush txq
+I (599626) wifi:stop sw txq
+I (599626) wifi:lmac stop hw txq
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7176
+load:0x40078000,len:15564
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+load:0x40080404,len:3904
+entry 0x40080640
+I (31) boot: ESP-IDF v5.3.2 2nd stage bootloader
+I (31) boot: compile time Dec 21 2026 02:13:28
+I (31) boot: Multicore bootloader
+I (35) boot: chip revision: v3.1
+I (39) boot.esp32: SPI Speed      : 40MHz
+I (44) boot.esp32: SPI Mode       : DIO
+I (48) boot.esp32: SPI Flash Size : 4MB
+I (53) boot: Enabling RNG early entropy source...
+I (58) boot: Partition Table:
+I (62) boot: ## Label            Usage          Type ST Offset   Length
+I (69) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (77) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (84) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (92) boot:  3 ota_0            OTA app          00 10 00020000 001e0000
+I (99) boot:  4 ota_1            OTA app          00 11 00200000 001e0000
+I (107) boot: End of partition table
+I (111) esp_image: segment 0: paddr=00200020 vaddr=3f400020 size=3e278h (254584) map
+I (207) esp_image: segment 1: paddr=0023e2a0 vaddr=3ff80000 size=00004h (     4) load
+I (207) esp_image: segment 2: paddr=0023e2ac vaddr=3ffb0000 size=01d6ch (  7532) load
+I (215) esp_image: segment 3: paddr=00240020 vaddr=400d0020 size=de278h (909944) map
+I (533) esp_image: segment 4: paddr=0031e2a0 vaddr=3ffb1d6c size=026cch (  9932) load
+I (536) esp_image: segment 5: paddr=00320974 vaddr=40080000 size=15d48h ( 89416) load
+I (584) boot: Loaded app from partition at offset 0x200000
+I (585) boot: Disabling RNG early entropy source...
+I (597) cpu_start: Multicore app
+I (605) cpu_start: Pro cpu start user code
+I (605) cpu_start: cpu freq: 160000000 Hz
+I (605) app_init: Application information:
+I (608) app_init: Project name:     libespidf
+I (613) app_init: App version:      1
+I (618) app_init: Compile time:     Dec 21 2026 02:12:04
+I (624) app_init: ELF file SHA256:  b9637fe1f...
+I (629) app_init: ESP-IDF:          v5.3.2
+I (634) efuse_init: Min chip rev:     v0.0
+I (638) efuse_init: Max chip rev:     v3.99
+I (688) spi_flash: detected chip: generic
+I (691) spi_flash: flash io: dio
+I (696) main_task: Started on CPU0
+I (706) main_task: Calling app_main()
+I (706) iot5_5a_esp32: Booting Node 5A (Rust std) device=g02-b01 tenant=g02-g12 fw=1.8.0 slot=B mode=replay synthetic=false
+I (756) iot5_5a_esp32: NVS boot_id=84
+I (756) gpio: GPIO[0]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (756) gpio: GPIO[32]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (766) gpio: GPIO[33]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (776) gpio: GPIO[34]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (786) gpio: GPIO[35]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (806) wifi:wifi driver task: 3ffc8480, prio:23, stack:6656, core=0
+I (816) wifi:wifi firmware version: b0fd6006b
+I (816) wifi:wifi certification version: v7.0
+I (816) wifi:config NVS flash: enabled
+I (816) wifi:config nano formatting: disabled
+I (826) wifi:Init data frame dynamic rx buffer num: 32
+I (826) wifi:Init static rx mgmt buffer num: 5
+I (826) wifi:Init management short buffer num: 32
+I (836) wifi:Init dynamic tx buffer num: 32
+I (836) wifi:Init static rx buffer size: 1600
+I (846) wifi:Init static rx buffer num: 10
+I (846) wifi:Init dynamic rx buffer num: 32
+I (856) wifi_init: rx ba win: 6
+I (856) wifi_init: accept mbox: 6
+I (856) wifi_init: tcpip mbox: 32
+I (866) wifi_init: udp mbox: 6
+I (866) wifi_init: tcp mbox: 6
+I (866) wifi_init: tcp tx win: 5760
+I (876) wifi_init: tcp rx win: 5760
+I (876) wifi_init: tcp mss: 1440
+I (886) wifi_init: WiFi IRAM OP enabled
+I (886) wifi_init: WiFi RX IRAM OP enabled
+I (896) phy_init: phy_version 4840,02e0d70,Sep  2 2024,19:39:07
+W (976) phy_init: saving new calibration data because of checksum failure, mode(0)
+I (1006) wifi:mode : sta (44:1d:64:f7:d7:18)
+I (1016) wifi:enable tsf
+I (1016) iot5_5a_esp32: Menghubungkan ke Wi-Fi SSID 'semogaberkah'...
+I (3436) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+I (3436) wifi:state: init -> auth (0xb0)
+I (3446) wifi:state: auth -> assoc (0x0)
+I (3456) wifi:state: assoc -> run (0x10)
+I (3476) wifi:connected with semogaberkah, aid = 1, channel 6, BW20, bssid = ba:95:8c:f2:c2:c1
+I (3476) wifi:security: WPA2-PSK, phy: bgn, rssi: -42
+I (3486) wifi:pm start, type: 1
+
+I (3486) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (3496) wifi:<ba-add>idx:0 (ifx:0, ba:95:8c:f2:c2:c1), tid:0, ssn:0, winSize:64
+I (3546) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (3546) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4506) esp_netif_handlers: sta ip: 10.34.236.171, mask: 255.255.255.0, gw: 10.34.236.126
+I (4506) iot5_5a_esp32: Wi-Fi terhubung! IP=10.34.236.171
+I (4506) esp_idf_svc::sntp: Initializing
+I (4516) esp_idf_svc::sntp: Initialization complete
+I (6766) iot5_5a_esp32: SNTP UTC tersinkronisasi: 2026-12-21T08:23:02Z
+I (7016) esp-x509-crt-bundle: Certificate validated
+I (8126) iot5_5a_esp32: MQTT TLS terhubung (session_present=false)
+I (8146) iot5_5a_esp32::ota: Menjalankan SELF_TEST OTA untuk campaign_id=cmp-85c24fb8fc...
+I (8156) iot5_5a_esp32::ota: Firmware baru CONFIRMED di slot B
+I (12786) iot5_5a_esp32: Inferensi label_idx=1 conf=0.289 latensi=271us
+I (18796) iot5_5a_esp32: Inferensi label_idx=3 conf=0.286 latensi=254us

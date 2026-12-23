@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Monitoring &amp; OTA Platform — Class 5C</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>IoT Monitoring &amp; OTA Platform</h1>
+        <p class="subtitle">Class 5C &middot; MQTT v1.0 (5A &harr; 5C) &middot; Live sync every 3s</p>
+      </div>
+      <div class="controls">
+        <label class="toggle">
+          <input type="checkbox" id="chkExcludeSynthetic" checked />
+          <span>Exclude synthetic (<code>synthetic=true</code>)</span>
+        </label>
+        <button id="btnRefresh" class="btn btn-secondary" type="button">Refresh</button>
+      </div>
+    </div>
+    <nav class="tab-nav" aria-label="Dashboard Navigation">
+      <div class="tab-nav-inner">
+        <button type="button" class="tab-btn active" data-tab="live">Live Monitor</button>
+        <button type="button" class="tab-btn" data-tab="historical">Historical Data</button>
+        <button type="button" class="tab-btn" data-tab="report">PDF Report</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Live Monitor (D1–D6) -->
+  <main class="container" id="tab-live">
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">Online Devices</span>
+        <strong class="kpi-value" id="kpiOnline">0 / 0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Accepted Messages</span>
+        <strong class="kpi-value text-ok" id="kpiAccepted">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Rejected / Dead-Letter</span>
+        <strong class="kpi-value text-danger" id="kpiRejected">0 (0%)</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">QoS 1 Duplicates</span>
+        <strong class="kpi-value text-warn" id="kpiDuplicate">0 (0%)</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Active Alarms</span>
+        <strong class="kpi-value text-danger" id="kpiAlarms">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Stalled OTA</span>
+        <strong class="kpi-value text-warn" id="kpiStalled">0</strong>
+      </article>
+    </section>
+
+    <!-- D1 & D2 -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Device Status, Firmware &amp; Mode</h2>
+          <p class="panel-sub">Three-state connectivity (D1) and active firmware slot from telemetry (D2)</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device ID</th>
+              <th>Tenant</th>
+              <th>Connection Status</th>
+              <th>Offline Reason</th>
+              <th>Firmware Version</th>
+              <th>Active Slot</th>
+              <th>Mode</th>
+              <th>Last Seen (WIB)</th>
+            </tr>
+          </thead>
+          <tbody id="tblDevices"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- D3 -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>P2 6-Gas Classification Distribution</h2>
+          <p class="panel-sub">Real-time bar chart and recent inference log (D3)</p>
+        </div>
+        <div class="filter-bar">
+          <select id="selDeviceFilter" aria-label="Filter by device">
+            <option value="">All Devices</option>
+          </select>
+          <select id="selTimeRange" aria-label="Filter by time range">
+            <option value="15m">Last 15 Minutes</option>
+            <option value="1h">Last 1 Hour</option>
+            <option value="6h">Last 6 Hours</option>
+            <option value="24h" selected>Last 24 Hours</option>
+            <option value="semua">All Time</option>
+          </select>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg id="inferenceChart" viewBox="0 0 900 255" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp (WIB)</th>
+              <th>Device ID</th>
+              <th>Class</th>
+              <th>Gas / Label</th>
+              <th>Value</th>
+              <th>Confidence</th>
+              <th>Latency (ms)</th>
+              <th>Slot</th>
+              <th>Mode</th>
+              <th>Range (V8)</th>
+            </tr>
+          </thead>
+          <tbody id="tblInference"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- D4 -->
+    <section class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>OTA Campaigns &amp; Progress</h2>
+            <p class="panel-sub">10-state tracking, chunk progress, and stall detection (D4)</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign ID</th>
+                <th>Device</th>
+                <th>Target FW</th>
+                <th>State</th>
+                <th>Chunks</th>
+                <th>State Age</th>
+                <th>Status</th>
+                <th>Failure / Rollback Reason</th>
+              </tr>
+            </thead>
+            <tbody id="tblOta"></tbody>
+          </table>
+        </div>
+        <h3 class="subhead">Failed &amp; Rolled-Back History</h3>
+        <div class="table-wrap compact-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign ID</th>
+                <th>Device</th>
+                <th>Status</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="tblOtaFailed"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Firmware Registry &amp; Deployment</h2>
+            <p class="panel-sub">Upload signed binaries and launch rate-limited OTA campaigns</p>
+          </div>
+        </div>
+        <form id="formUploadFw" class="form-grid">
+          <label class="field">
+            <span>Firmware Version</span>
+            <input type="text" id="fwVersion" placeholder="e.g. 1.1.0" required />
+          </label>
+          <label class="field">
+            <span>Version Code</span>
+            <input type="number" id="fwCode" placeholder="e.g. 10100" required />
+          </label>
+          <label class="field">
+            <span>Release Notes</span>
+            <input type="text" id="fwNotes" placeholder="Optional changelog" />
+          </label>
+          <label class="field">
+            <span>Firmware Binary (.bin)</span>
+            <input type="file" id="fwFile" required />
+          </label>
+          <button type="submit" class="btn btn-primary span-2">Upload Firmware</button>
+        </form>
+        <div id="fwMsg" class="status-msg"></div>
+
+        <hr class="divider" />
+
+        <form id="formStartOta" class="form-grid">
+          <label class="field span-2">
+            <span>Select Registered Firmware</span>
+            <select id="otaFwSelect" required></select>
+          </label>
+          <label class="field">
+            <span>Target Device ID</span>
+            <input type="text" id="otaDeviceId" placeholder="e.g. g02-b01" required />
+          </label>
+          <label class="field">
+            <span>Tenant</span>
+            <input type="text" id="otaTenant" value="g02-g12" placeholder="g02-g12" required />
+          </label>
+          <button type="submit" class="btn btn-primary span-2">Start OTA Campaign</button>
+        </form>
+        <div id="otaMsg" class="status-msg"></div>
+      </section>
+    </section>
+
+    <!-- D6 & D5 -->
+    <section class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Alarms &amp; Event History</h2>
+            <p class="panel-sub">Active alerts and severity log (D6)</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp (WIB)</th>
+                <th>Device</th>
+                <th>Code</th>
+                <th>Severity</th>
+                <th>Message</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tblAlarms"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Dead-Letter Log</h2>
+            <p class="panel-sub">Rejected payloads failing schema rules V1&ndash;V6 (D5)</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp (WIB)</th>
+                <th>Topic</th>
+                <th>Rejection Reason</th>
+                <th>Size</th>
+              </tr>
+            </thead>
+            <tbody id="tblDeadLetter"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- D7: Historical Data -->
+  <main class="container hidden" id="tab-historical">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Historical Data Explorer</h2>
+          <p class="panel-sub">Query and export archived telemetry, events, and dead-letter records (D7)</p>
+        </div>
+        <div class="filter-bar">
+          <button type="button" id="btnHistApply" class="btn btn-primary">Apply Filters</button>
+          <button type="button" id="btnHistReset" class="btn btn-secondary">Reset</button>
+          <button type="button" id="btnHistExport" class="btn btn-secondary">Export CSV</button>
+        </div>
+      </div>
+      <div class="hist-filters">
+        <label class="field">
+          <span>Table Source</span>
+          <select id="histSumber">
+            <option value="telemetri" selected>Telemetry</option>
+            <option value="kejadian">Events (Alarm / State / OTA)</option>
+            <option value="surat_mati">Dead-Letter</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Device</span>
+          <select id="histDevice">
+            <option value="">All Devices</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Subtopic / Reason</span>
+          <select id="histSubtopik">
+            <option value="">All Subtopics</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Mode</span>
+          <select id="histMode">
+            <option value="">All Modes</option>
+            <option value="live">live</option>
+            <option value="replay">replay</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>From (WIB)</span>
+          <input type="datetime-local" id="histAwal" />
+        </label>
+        <label class="field">
+          <span>To (WIB)</span>
+          <input type="datetime-local" id="histAkhir" />
+        </label>
+        <label class="field">
+          <span>Rows per Page</span>
+          <select id="histLimit">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">Matching Records</span>
+        <strong class="kpi-value" id="histTotal">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Average Value</span>
+        <strong class="kpi-value" id="histAvgVal">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Average Latency (ms)</span>
+        <strong class="kpi-value" id="histAvgLat">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Filtered Time Range</span>
+        <strong class="kpi-value hist-range-val" id="histWindow">-</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Historical Records</h2>
+        <div class="filter-bar hist-pager">
+          <span id="histPageInfo" class="panel-sub" style="margin:0;">Page 1</span>
+          <button type="button" id="btnHistPrev" class="btn btn-secondary btn-sm">Previous</button>
+          <button type="button" id="btnHistNext" class="btn btn-secondary btn-sm">Next</button>
+        </div>
+      </div>
+      <div class="table-wrap hist-table-wrap">
+        <table>
+          <thead id="histThead"></thead>
+          <tbody id="histTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- M7: Automated PDF Report -->
+  <main class="container hidden" id="tab-report">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Automated PDF Report (M7)</h2>
+          <p class="panel-sub">SQL aggregation (excluding <code>synthetic=true</code>) &rarr; 6-group statistics &rarr; gnuplot &rarr; safe LaTeX compilation</p>
+        </div>
+        <div class="filter-bar">
+          <button type="button" id="btnReportGenerate" class="btn btn-primary">Generate PDF Report</button>
+          <button type="button" id="btnReportPdf" class="btn btn-secondary" disabled>Download PDF</button>
+          <button type="button" id="btnReportStat" class="btn btn-secondary" disabled>Download stat.json</button>
+          <button type="button" id="btnReportZip" class="btn btn-secondary" disabled>Download Bundle (.zip)</button>
+        </div>
+      </div>
+      <div class="hist-filters">
+        <label class="field">
+          <span>Start Period (WIB)</span>
+          <input type="datetime-local" id="repAwal" />
+        </label>
+        <label class="field">
+          <span>End Period (WIB)</span>
+          <input type="datetime-local" id="repAkhir" />
+        </label>
+      </div>
+      <div id="repMsg" class="status-msg"></div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">G1: Ingestion (Acc / Rej / Dup)</span>
+        <strong class="kpi-value" id="repK1">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">G2: Average Uptime</span>
+        <strong class="kpi-value text-ok" id="repK2">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">G3: Inference Samples</span>
+        <strong class="kpi-value" id="repK3">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">G4: Latency Median / p95</span>
+        <strong class="kpi-value" id="repK4">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">G5: OTA Campaigns</span>
+        <strong class="kpi-value" id="repK5">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">G6: Comparison (p-value)</span>
+        <strong class="kpi-value" id="repK6">-</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Report Metadata &amp; SHA-256 Verification</h2>
+          <p class="panel-sub">Reproducibility hashes and query row counts</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="tblReportMeta">
+            <tr><td colspan="2">Click "Generate PDF Report" to build a report from the active database.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

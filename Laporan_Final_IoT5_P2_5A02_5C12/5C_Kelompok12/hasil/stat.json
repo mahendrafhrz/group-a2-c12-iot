@@ -1,0 +1,588 @@
+{
+  "jumlah_baris_kueri": {
+    "episode_luring": 56,
+    "inferensi": 4210,
+    "latensi": 4210,
+    "ota_baris": 65,
+    "penerimaan": 8
+  },
+  "kelompok_1_penerimaan": {
+    "laju_duplikat_persen": 3.11,
+    "laju_penolakan_persen": 0.0,
+    "per_jam": [
+      {
+        "diterima": 4057,
+        "ditolak": 0,
+        "duplikat": 52,
+        "jam_utc": "2026-12-21T00:00:00+07:00"
+      },
+      {
+        "diterima": 3849,
+        "ditolak": 0,
+        "duplikat": 263,
+        "jam_utc": "2026-12-21T01:00:00+07:00"
+      },
+      {
+        "diterima": 4941,
+        "ditolak": 0,
+        "duplikat": 136,
+        "jam_utc": "2026-12-21T02:00:00+07:00"
+      },
+      {
+        "diterima": 1415,
+        "ditolak": 0,
+        "duplikat": 0,
+        "jam_utc": "2026-12-21T03:00:00+07:00"
+      },
+      {
+        "diterima": 1815,
+        "ditolak": 0,
+        "duplikat": 59,
+        "jam_utc": "2026-12-21T10:00:00+07:00"
+      },
+      {
+        "diterima": 617,
+        "ditolak": 0,
+        "duplikat": 35,
+        "jam_utc": "2026-12-21T11:00:00+07:00"
+      },
+      {
+        "diterima": 335,
+        "ditolak": 0,
+        "duplikat": 24,
+        "jam_utc": "2026-12-21T14:00:00+07:00"
+      },
+      {
+        "diterima": 1281,
+        "ditolak": 0,
+        "duplikat": 19,
+        "jam_utc": "2026-12-21T15:00:00+07:00"
+      }
+    ],
+    "per_perangkat": [
+      {
+        "device_id": "g02-b01",
+        "diterima": 18310,
+        "ditolak": 0,
+        "duplikat": 588,
+        "laju_penolakan_persen": 0.0
+      }
+    ],
+    "total_diterima": 18310,
+    "total_ditolak": 0,
+    "total_duplikat": 588,
+    "total_masuk": 18898
+  },
+  "kelompok_2_ketersediaan": {
+    "durasi_jendela_detik": 86340.0,
+    "per_perangkat": [
+      {
+        "device_id": "esp32-node-01",
+        "episode_shutdown": 1,
+        "episode_will": 0,
+        "jumlah_episode_luring": 1,
+        "proporsi_daring_persen": 0.0,
+        "total_detik_luring": 86340.0
+      },
+      {
+        "device_id": "esp32-online-probe",
+        "episode_shutdown": 0,
+        "episode_will": 0,
+        "jumlah_episode_luring": 0,
+        "proporsi_daring_persen": 100.0,
+        "total_detik_luring": 0.0
+      },
+      {
+        "device_id": "g02-b01",
+        "episode_shutdown": 1,
+        "episode_will": 54,
+        "jumlah_episode_luring": 55,
+        "proporsi_daring_persen": 2.92,
+        "total_detik_luring": 83823.0
+      }
+    ],
+    "rata_proporsi_daring_persen": 34.31
+  },
+  "kelompok_3_inferensi": {
+    "frekuensi_label": {
+      "Amonia": 467,
+      "Asetaldehida": 710,
+      "Aseton": 434,
+      "Etanol": 644,
+      "Etilena": 827,
+      "Toluena": 1128
+    },
+    "jumlah_di_luar_rentang": 0,
+    "jumlah_sampel": 4210,
+    "ringkasan_lima_angka_nilai": {
+      "max": 390.4,
+      "median": 287.64,
+      "min": 266.23,
+      "q1": 273.64,
+      "q3": 349.49
+    }
+  },
+  "kelompok_4_latensi": {
+    "cdf": [
+      {
+        "cdf": 0.0002,
+        "latensi_ms": 0.185
+      },
+      {
+        "cdf": 0.0102,
+        "latensi_ms": 0.193
+      },
+      {
+        "cdf": 0.0202,
+        "latensi_ms": 0.193
+      },
+      {
+        "cdf": 0.0302,
+        "latensi_ms": 0.196
+      },
+      {
+        "cdf": 0.0401,
+        "latensi_ms": 0.196
+      },
+      {
+        "cdf": 0.0501,
+        "latensi_ms": 0.196
+      },
+      {
+        "cdf": 0.0601,
+        "latensi_ms": 0.196
+      },
+      {
+        "cdf": 0.0701,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.08,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.09,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.11,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.12,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1299,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1399,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1499,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1599,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1698,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1798,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1898,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.1998,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.2097,
+        "latensi_ms": 0.197
+      },
+      {
+        "cdf": 0.2197,
+        "latensi_ms": 0.198
+      },
+      {
+        "cdf": 0.2297,
+        "latensi_ms": 0.2
+      },
+      {
+        "cdf": 0.2397,
+        "latensi_ms": 0.2
+      },
+      {
+        "cdf": 0.2496,
+        "latensi_ms": 0.2
+      },
+      {
+        "cdf": 0.2596,
+        "latensi_ms": 0.2
+      },
+      {
+        "cdf": 0.2696,
+        "latensi_ms": 0.2
+      },
+      {
+        "cdf": 0.2796,
+        "latensi_ms": 0.2
+      },
+      {
+        "cdf": 0.2895,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.2995,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3095,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3195,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3295,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3394,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3494,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3594,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3694,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3793,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3893,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.3993,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.4093,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.4192,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.4292,
+        "latensi_ms": 0.201
+      },
+      {
+        "cdf": 0.4392,
+        "latensi_ms": 0.202
+      },
+      {
+        "cdf": 0.4492,
+        "latensi_ms": 0.204
+      },
+      {
+        "cdf": 0.4591,
+        "latensi_ms": 0.204
+      },
+      {
+        "cdf": 0.4691,
+        "latensi_ms": 0.205
+      },
+      {
+        "cdf": 0.4791,
+        "latensi_ms": 0.205
+      },
+      {
+        "cdf": 0.4891,
+        "latensi_ms": 0.205
+      },
+      {
+        "cdf": 0.499,
+        "latensi_ms": 0.205
+      },
+      {
+        "cdf": 0.509,
+        "latensi_ms": 0.205
+      },
+      {
+        "cdf": 0.519,
+        "latensi_ms": 0.206
+      },
+      {
+        "cdf": 0.529,
+        "latensi_ms": 0.208
+      },
+      {
+        "cdf": 0.539,
+        "latensi_ms": 0.208
+      },
+      {
+        "cdf": 0.5489,
+        "latensi_ms": 0.209
+      },
+      {
+        "cdf": 0.5589,
+        "latensi_ms": 0.209
+      },
+      {
+        "cdf": 0.5689,
+        "latensi_ms": 0.209
+      },
+      {
+        "cdf": 0.5789,
+        "latensi_ms": 0.209
+      },
+      {
+        "cdf": 0.5888,
+        "latensi_ms": 0.209
+      },
+      {
+        "cdf": 0.5988,
+        "latensi_ms": 0.233
+      },
+      {
+        "cdf": 0.6088,
+        "latensi_ms": 0.247
+      },
+      {
+        "cdf": 0.6188,
+        "latensi_ms": 0.25
+      },
+      {
+        "cdf": 0.6287,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6387,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6487,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6587,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6686,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6786,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6886,
+        "latensi_ms": 0.251
+      },
+      {
+        "cdf": 0.6986,
+        "latensi_ms": 0.252
+      },
+      {
+        "cdf": 0.7086,
+        "latensi_ms": 0.252
+      },
+      {
+        "cdf": 0.7185,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7285,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7385,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7485,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7584,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7684,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7784,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7884,
+        "latensi_ms": 0.255
+      },
+      {
+        "cdf": 0.7983,
+        "latensi_ms": 0.256
+      },
+      {
+        "cdf": 0.8083,
+        "latensi_ms": 0.256
+      },
+      {
+        "cdf": 0.8183,
+        "latensi_ms": 0.256
+      },
+      {
+        "cdf": 0.8283,
+        "latensi_ms": 0.258
+      },
+      {
+        "cdf": 0.8382,
+        "latensi_ms": 0.259
+      },
+      {
+        "cdf": 0.8482,
+        "latensi_ms": 0.259
+      },
+      {
+        "cdf": 0.8582,
+        "latensi_ms": 0.259
+      },
+      {
+        "cdf": 0.8682,
+        "latensi_ms": 0.259
+      },
+      {
+        "cdf": 0.8781,
+        "latensi_ms": 0.26
+      },
+      {
+        "cdf": 0.8881,
+        "latensi_ms": 0.263
+      },
+      {
+        "cdf": 0.8981,
+        "latensi_ms": 0.263
+      },
+      {
+        "cdf": 0.9081,
+        "latensi_ms": 0.263
+      },
+      {
+        "cdf": 0.9181,
+        "latensi_ms": 0.264
+      },
+      {
+        "cdf": 0.928,
+        "latensi_ms": 0.267
+      },
+      {
+        "cdf": 0.938,
+        "latensi_ms": 0.267
+      },
+      {
+        "cdf": 0.948,
+        "latensi_ms": 0.278
+      },
+      {
+        "cdf": 0.958,
+        "latensi_ms": 0.31
+      },
+      {
+        "cdf": 0.9679,
+        "latensi_ms": 0.383
+      },
+      {
+        "cdf": 0.9779,
+        "latensi_ms": 0.494
+      },
+      {
+        "cdf": 0.9879,
+        "latensi_ms": 0.675
+      },
+      {
+        "cdf": 0.9979,
+        "latensi_ms": 0.923
+      },
+      {
+        "cdf": 1.0,
+        "latensi_ms": 2.094
+      }
+    ],
+    "jumlah_sampel": 4210,
+    "max_ms": 2.094,
+    "median_ms": 0.205,
+    "p95_ms": 0.283
+  },
+  "kelompok_5_ota": {
+    "aktif": 18,
+    "berhasil": 3,
+    "gagal": 5,
+    "jumlah_sasaran": 26,
+    "lama_rata_per_keadaan_detik": {
+      "DOWNLOADING": 495.0,
+      "OFFERED": 1.227,
+      "READY_TO_BOOT": 0.0,
+      "REBOOTING": 281.667,
+      "SELF_TEST": 0.0,
+      "VERIFYING": 1.0
+    },
+    "rollback": 0
+  },
+  "kelompok_6_pembandingan": {
+    "ci_95_atas_ms": 0.0,
+    "ci_95_bawah_ms": 0.0,
+    "hipotesis_alternatif": "H1: Terdapat perbedaan distribusi latensi antarperangkat",
+    "hipotesis_nol": "H0: Distribusi latensi antarperangkat identik",
+    "jumlah_pembandingan": 0,
+    "metode": "Tidak cukup kelompok (minimal 2 perangkat dengan >= 3 sampel)",
+    "p_value": 1.0,
+    "p_value_holm": 1.0,
+    "per_perangkat_ringkas": [
+      {
+        "device_id": "g02-b01",
+        "iqr_ms": 0.055,
+        "median_ms": 0.205,
+        "n": 4210
+      }
+    ],
+    "perangkat_a": "g02-b01",
+    "perangkat_b": "-",
+    "selisih_median_ms": 0.0,
+    "uji_normalitas_shapiro_p": [
+      1.0,
+      1.0
+    ],
+    "uji_varians_levene_p": 1.0,
+    "ukuran_efek_cliffs_delta": 0.0
+  },
+  "periode": {
+    "akhir": "2026-12-21T23:59:00.000+07:00",
+    "awal": "2026-12-21T00:00:00.000+07:00"
+  },
+  "versi_pembangkit": "1.0.0"
+}

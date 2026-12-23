@@ -1,0 +1,16 @@
+# Contoh Berkas ACL Mosquitto (salin ke platform/broker/acl.conf untuk produksi)
+# Aturan Keamanan Kontrak MQTT v1.0:
+# - Perangkat (5A) TIDAK BOLEH menerbitkan ke ota/offer dan ota/chunk.
+# - Platform (5C) memiliki akses penuh ke seluruh topik iot5/#.
+
+user platform_5c
+topic readwrite iot5/#
+
+# Pola pengguna perangkat 5A (gunakan username = device_id atau akun per-perangkat)
+pattern write iot5/+/+/telemetry/#
+pattern write iot5/+/+/event/#
+pattern write iot5/+/+/state/online
+pattern write iot5/+/+/ota/status
+pattern write iot5/+/+/ota/ack
+pattern read  iot5/+/+/ota/offer
+pattern read  iot5/+/+/ota/chunk
