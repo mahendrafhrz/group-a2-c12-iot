@@ -1,0 +1,49 @@
+# Contoh konfigurasi Platform Kelas 5C (salin ke konfigurasi.yaml jika diperlukan)
+# Tidak boleh berisi kata sandi atau token rahasia asli.
+
+platform:
+  nama: "IoT5 Platform Kelas 5C"
+  versi: "1.0.0"
+  tenant_default: "kelas5"
+
+mqtt:
+  host: "127.0.0.1"
+  port: 1883
+  use_tls: false
+  keepalive_s: 30
+  qos_subscribe: 1
+  qos_ota: 1
+  topik_prefix: "iot5"
+  daftar_perangkat_awal:
+    - device_id: "esp32-node-01"
+      tenant: "kelas5"
+      nama: "Sensor Ruang A"
+    - device_id: "esp32-node-02"
+      tenant: "kelas5"
+      nama: "Sensor Ruang B"
+    - device_id: "esp32-node-03"
+      tenant: "kelas5"
+      nama: "Sensor Ruang C"
+
+ingestion:
+  max_payload_bytes: 4096
+  schema_path: "platform/skema/muatan_v1.0.json"
+  valid_schema_versions:
+    - "1.0"
+
+ota:
+  chunk_size_byte: 512
+  rate_limit_ms: 50
+  timeout_unduh_s: 120
+  stall_threshold_s: 60
+  firmware_dir: "data/firmware"
+
+dasbor:
+  host: "127.0.0.1"
+  port: 8000
+  refresh_interval_ms: 3000
+
+laporan:
+  generator_version: "1.0.0"
+  pdflatex_timeout_s: 60
+  exclude_synthetic: true

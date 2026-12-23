@@ -1,0 +1,4 @@
+Python: 3.12.16
+numpy: 2.3.5
+scikit-learn: 1.8.0
+PyYAML: 6.0.3

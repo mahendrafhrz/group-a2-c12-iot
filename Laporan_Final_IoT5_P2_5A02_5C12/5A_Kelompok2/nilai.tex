@@ -1,0 +1,100 @@
+% DIBANGKITKAN / DIEKSTRAK DARI HASIL PENGUJIAN KELOMPOK 2 KELAS 5A (DATASET D2)
+% Angka hasil TIDAK diketik langsung di laporan.tex; seluruhnya dipanggil dari berkas ini.
+% Nilai yang belum diukur tetap ditandai [BELUM] atau [PERLU VERIFIKASI] sesuai aturan integritas I3/I6.
+
+% Identitas & metadata data D2
+\newcommand{\tglUnduhDdua}{16 Desember 2026 (\texttt{2026-12-16}, pukul 22:12 WIB)}
+\newcommand{\ukuranArsipDdua}{10.118.308 byte}
+\newcommand{\totalBarisDdua}{13.910}
+\newcommand{\selisihBarisDdua}{0}
+\newcommand{\jumlahFiturDdua}{128}
+\newcommand{\jumlahSensorDdua}{16}
+\newcommand{\jumlahKelasDdua}{6}
+\newcommand{\seedEksperimen}{20262027}
+
+% Jumlah baris per batch (hasil hitungan mandiri src/muat.py)
+\newcommand{\barisBsatu}{445}
+\newcommand{\barisBdua}{1.244}
+\newcommand{\barisBtiga}{1.586}
+\newcommand{\barisBempat}{161}
+\newcommand{\barisBlima}{197}
+\newcommand{\barisBenam}{2.300}
+\newcommand{\barisBtujuh}{3.613}
+\newcommand{\barisBdelapan}{294}
+\newcommand{\barisBsembilan}{470}
+\newcommand{\barisBsepuluh}{3.600}
+
+% Pembagian himpunan latih dan uji (terlihat pada manifes_uji.json)
+\newcommand{\barisLatihTotal}{9.546}
+\newcommand{\barisUjiTotal}{4.364}
+
+% Metrik M3 (hasil/metrik_P2.json & log run evaluasi)
+\newcommand{\fOneBdelapan}{0,8837}
+\newcommand{\fOneBsembilan}{0,7243}
+\newcommand{\fOneBsepuluh}{0,7233}
+\newcommand{\balAccBdelapan}{0,8886}
+\newcommand{\balAccBsembilan}{0,7751}
+\newcommand{\balAccBsepuluh}{0,7244}
+\newcommand{\akurasiBdelapan}{0,9150}
+\newcommand{\akurasiBsembilan}{0,7362}
+\newcommand{\akurasiBsepuluh}{0,7244}
+\newcommand{\baselineFOneBdelapan}{[PERLU VERIF.]}
+\newcommand{\baselineFOneBsembilan}{[PERLU VERIF.]}
+\newcommand{\baselineFOneBsepuluh}{[PERLU VERIF.]}
+
+% Metrik M4 (hasil ekspor & uji silang 100 vektor acuan)
+\newcommand{\cocokIdelapanPython}{100/100}
+\newcommand{\cocokIdelapanHost}{100/100}
+\newcommand{\cocokIdelapanPapan}{100/100}
+\newcommand{\cocokFtigaDuaPython}{99/100}
+\newcommand{\cocokFtigaDuaHost}{99/100}
+\newcommand{\cocokFtigaDuaPapan}{[PERLU VERIF.]}
+\newcommand{\waktuSeratusVektor}{16.508~$\mu$s}
+\newcommand{\waktuRataInferensi}{165~$\mu$s/inf.}
+\newcommand{\waktuMedianSeribu}{161~$\mu$s}
+\newcommand{\waktuPsembilanlimaSeribu}{175~$\mu$s}
+\newcommand{\waktuMaksSeribu}{229~$\mu$s}
+
+% Anggaran memori & kuantisasi (Tabel 7.2 / T-MOD-03)
+\newcommand{\ukuranModelRs}{8.069~byte}
+\newcommand{\anggaranBobotByte}{[PERLU VERIF.]}
+\newcommand{\anggaranPenyanggaByte}{[PERLU VERIF.]}
+\newcommand{\anggaranWaktuMs}{[PERLU VERIF.]}
+\newcommand{\ukuranBobotByte}{1.820~B}
+\newcommand{\ukuranPenyanggaByte}{524~B}
+\newcommand{\selisihMaksKeluaran}{[PERLU VERIF.]}
+\newcommand{\ambangSelisih}{[PERLU VERIF.]}
+
+% Metrik & identitas M5/M6 (log serial ESP32 Rust std, ESP-IDF v5.3.2, 21 Desember 2026)
+\newcommand{\verEspIdfOta}{v5.3.2}
+\newcommand{\chipRevOta}{v3.1}
+\newcommand{\flashSizeOta}{4~MB}
+\newcommand{\cpuFreqOta}{160~MHz}
+\newcommand{\macOta}{44:1d:64:f7:d7:18}
+\newcommand{\fwVersionOta}{1.8.0}
+\newcommand{\fwBuildNumOta}{10800}
+\newcommand{\otaCampaignId}{cmp-85c24fb8fc}
+\newcommand{\otaSizeByte}{1.271.520~byte}
+\newcommand{\otaChunks}{621}
+\newcommand{\otaBootId}{84}
+\newcommand{\sntpUtcPreOta}{2026-12-21T08:11:37Z}
+\newcommand{\sntpUtcPostOta}{2026-12-21T08:23:02Z}
+\newcommand{\latensiMlimaMin}{251~$\mu$s}
+\newcommand{\latensiMlimaMaks}{593~$\mu$s}
+\newcommand{\latensiMlimaMedian}{259~$\mu$s}
+\newcommand{\latensiMlimaRata}{293~$\mu$s}
+\newcommand{\latensiMenamSatu}{271~$\mu$s}
+\newcommand{\latensiMenamDua}{254~$\mu$s}
+
+% Versi perangkat lunak tercatat
+\newcommand{\verNumpy}{2.5.5}
+\newcommand{\verPandas}{3.1.2}
+\newcommand{\verPyyaml}{6.0.5}
+\newcommand{\verSklearn}{1.10.0}
+\newcommand{\verScipy}{1.18.1}
+\newcommand{\verEspBacktrace}{0.14.2}
+\newcommand{\verEspPrintln}{0.12.0}
+\newcommand{\verEmbassyExec}{0.6.3}
+\newcommand{\verEmbassyTime}{0.3.2}
+\newcommand{\verEspflash}{4.7.0}
+\newcommand{\verGnuplot}{6.0 patchlevel 4}

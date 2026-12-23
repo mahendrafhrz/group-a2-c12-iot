@@ -1,0 +1,19 @@
+[OK] Pelatihan selesai! Hasil tersimpan di folder hasil/
+  Batch 8 (jarak +1): Macro-F1=0.89, BalAcc=0.8942, Akurasi=0.9184
+  Batch 9 (jarak +2): Macro-F1=0.7264, BalAcc=0.7778, Akurasi=0.7383
+  Batch 10 (jarak +3): Macro-F1=0.7198, BalAcc=0.7206, Akurasi=0.7206
+[OK] Pelatihan selesai! Hasil tersimpan di folder hasil/
+  Batch 8 (jarak +1): Macro-F1=0.89, BalAcc=0.8942, Akurasi=0.9184
+  Batch 9 (jarak +2): Macro-F1=0.7264, BalAcc=0.7778, Akurasi=0.7383
+  Batch 10 (jarak +3): Macro-F1=0.7198, BalAcc=0.7206, Akurasi=0.7206
+{1: np.float64(0.8460156773051334), 10: np.float64(0.8271130478166703), 100: np.float64(0.8152529280422761), 1000: np.float64(0.6763966907679397)}
+8 [0.8529996847223736, 0.83494560994561, 0.8979591836734694]
+9 [0.884245257523936, 0.8797999030672298, 0.9042553191489362]
+10 [0.542213837262654, 0.5419444444444445, 0.5419444444444445]
+0 [0.6055079765836497, 0.5995461932851515, 0.6049495875343721]
+run1 metrik_P2.json 04053a080fae4ebd02cbca605b1eb9961b8147255a26bc54310af61d9044152a
+run1 matriks_kerancuan.csv 8c9bafd174dc96ca220aa0be0f885f1dd8a560bfb93f2cb04b35a45f393aefc4
+run1 skor_per_lipatan.csv 87e1bea1f352175ef3c4ec441d627b4aa9f1abbf90a066e5ddf425ebc55974f5
+run2 metrik_P2.json 04053a080fae4ebd02cbca605b1eb9961b8147255a26bc54310af61d9044152a
+run2 matriks_kerancuan.csv 8c9bafd174dc96ca220aa0be0f885f1dd8a560bfb93f2cb04b35a45f393aefc4
+run2 skor_per_lipatan.csv 87e1bea1f352175ef3c4ec441d627b4aa9f1abbf90a066e5ddf425ebc55974f5

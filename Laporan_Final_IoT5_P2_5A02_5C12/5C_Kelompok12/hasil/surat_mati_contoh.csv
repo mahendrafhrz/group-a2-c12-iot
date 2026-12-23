@@ -1,0 +1,7 @@
+id,topik,device_id_topik,alasan_penolakan,detail,ukuran_byte,ts_terima
+6,iot5/g02-g12/g02-b01/telemetry/inference,g02-b01,medan_hilang,'label' is a required property,292,2026-12-20T04:41:26.076+07:00
+5,iot5/g02-g12/g02-b01/state/online,g02-b01,medan_hilang,'online' is a required property,500,2026-12-20T04:35:32.672+07:00
+4,iot5/g02-g12/g02-b01/state/online,g02-b01,json_tidak_sah,Expecting value: line 1 column 1 (char 0),0,2026-12-20T04:33:38.275+07:00
+3,iot5/g02-g12/g02-b01/state/online,g02-b01,medan_hilang,'online' is a required property,500,2026-12-20T04:18:37.554+07:00
+2,iot5/g02-g12/g02-b01/state/online,g02-b01,medan_hilang,'online' is a required property,500,2026-12-20T04:02:25.141+07:00
+1,iot5/g02-g12/g02-b01/state/online,g02-b01,medan_hilang,'online' is a required property,500,2026-12-20T03:34:49.337+07:00

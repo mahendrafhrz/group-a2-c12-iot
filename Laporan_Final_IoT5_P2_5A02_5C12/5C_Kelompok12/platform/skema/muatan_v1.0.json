@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iot5.kelas5c.local/skema/muatan_v1.0.json",
+  "title": "Skema Muatan MQTT IoT5 Kelas 5C v1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "device_id",
+    "tenant",
+    "msg_id",
+    "ts",
+    "ts_sync",
+    "mode",
+    "synthetic",
+    "fw_version"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "device_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "tenant": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "msg_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "ts": { "type": "string", "minLength": 10 },
+    "ts_sync": { "type": "boolean" },
+    "mode": { "type": "string", "enum": ["live", "replay"] },
+    "synthetic": { "type": "boolean" },
+    "fw_version": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "slot_aktif": { "type": "string", "enum": ["A", "B"] },
+    "uptime_ms": { "type": "integer", "minimum": 0 }
+  },
+  "$defs": {
+    "telemetry/inference": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": ["label", "confidence", "value", "latency_ms"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "kelas": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "class_id": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "confidence": { "type": "number" },
+            "value": { "type": "number" },
+            "latency_ms": { "type": "number" },
+            "unit": { "type": "string", "maxLength": 16 },
+            "model_version": { "type": "string", "maxLength": 32 },
+            "slot_aktif": { "type": "string", "enum": ["A", "B"] }
+          }
+        },
+        {
+          "required": ["model_id", "model_sha256", "tugas", "label_idx", "skor", "latensi_inferensi_us"],
+          "properties": {
+            "model_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "model_sha256": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "tugas": { "type": "string", "minLength": 1, "maxLength": 32 },
+            "label_idx": { "type": "integer", "minimum": 0, "maximum": 5 },
+            "label": { "type": ["string", "null"], "minLength": 1, "maxLength": 64 },
+            "skor": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 6,
+              "maxItems": 6
+            },
+            "confidence": { "type": ["number", "null"] },
+            "nilai": { "type": ["number", "null"] },
+            "nilai_satuan": { "type": ["string", "null"], "maxLength": 16 },
+            "latensi_inferensi_us": { "type": "integer", "minimum": 0 },
+            "sumber_cuplikan": { "type": ["string", "null"], "maxLength": 128 },
+            "slot_aktif": { "type": "string", "enum": ["A", "B"] }
+          }
+        }
+      ],
+      "ranges": {
+        "confidence": [0.0, 1.0],
+        "value": [0.0, 1000.0],
+        "nilai": [0.0, 1000.0],
+        "latency_ms": [0.0, 60000.0],
+        "latensi_inferensi_us": [0.0, 60000000.0]
+      }
+    },
+    "telemetry/raw": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": ["sensors"],
+          "properties": {
+            "sensors": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": { "type": "number" }
+            }
+          }
+        },
+        {
+          "required": ["kanal", "nilai_adc", "nilai_satuan"],
+          "properties": {
+            "kanal": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+            },
+            "nilai_adc": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "integer" }
+            },
+            "nilai_satuan": { "type": "string", "minLength": 1, "maxLength": 16 },
+            "resistansi_kohm": {
+              "type": ["array", "null"],
+              "items": { "type": "number" }
+            },
+            "suhu_c": { "type": ["number", "null"] },
+            "kelembapan_rh": { "type": ["number", "null"] }
+          }
+        }
+      ],
+      "ranges": {
+        "suhu_c": [-40.0, 125.0],
+        "kelembapan_rh": [0.0, 100.0]
+      },
+      "sensor_ranges": {
+        "temperature_c": [-40.0, 125.0],
+        "humidity_pct": [0.0, 100.0],
+        "vibration_rms": [0.0, 50.0],
+        "voltage_v": [0.0, 24.0]
+      }
+    },
+    "telemetry/health": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": ["uptime_s", "free_heap_byte", "rssi_dbm"],
+          "properties": {
+            "uptime_s": { "type": "integer", "minimum": 0 },
+            "free_heap_byte": { "type": "integer", "minimum": 0 },
+            "rssi_dbm": { "type": "number" },
+            "cpu_pct": { "type": "number" },
+            "temp_mcu_c": { "type": "number" }
+          }
+        },
+        {
+          "required": ["heap_bebas_byte", "rssi_dbm", "reconnect_count", "publish_gagal_count", "reset_reason", "slot_aktif"],
+          "properties": {
+            "heap_bebas_byte": { "type": "integer", "minimum": 0 },
+            "rssi_dbm": { "type": "number" },
+            "reconnect_count": { "type": "integer", "minimum": 0 },
+            "publish_gagal_count": { "type": "integer", "minimum": 0 },
+            "reset_reason": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "slot_aktif": { "type": "string", "enum": ["A", "B"] }
+          }
+        }
+      ],
+      "ranges": {
+        "rssi_dbm": [-120.0, 0.0],
+        "cpu_pct": [0.0, 100.0],
+        "temp_mcu_c": [-40.0, 125.0]
+      }
+    },
+    "event/alarm": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": ["alarm_code", "severity", "message", "active"],
+          "properties": {
+            "alarm_code": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+            "message": { "type": "string", "minLength": 1, "maxLength": 512 },
+            "active": { "type": "boolean" }
+          }
+        },
+        {
+          "required": ["jenis", "tingkat", "pesan"],
+          "properties": {
+            "jenis": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "tingkat": { "type": "string", "enum": ["info", "peringatan", "kritis"] },
+            "nilai_pemicu": { "type": ["number", "null"] },
+            "ambang": { "type": ["number", "null"] },
+            "pesan": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "active": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "state/online": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": ["online", "alasan"],
+          "properties": {
+            "online": { "type": "boolean" },
+            "alasan": { "type": "string", "enum": ["startup", "boot", "heartbeat", "shutdown", "will"] },
+            "slot_aktif": { "type": "string", "enum": ["A", "B"] }
+          }
+        },
+        {
+          "required": ["status", "alasan"],
+          "properties": {
+            "status": { "type": "string", "enum": ["online", "offline"] },
+            "alasan": { "type": "string", "enum": ["startup", "boot", "heartbeat", "shutdown", "will"] },
+            "slot_aktif": { "type": "string", "enum": ["A", "B"] }
+          }
+        }
+      ]
+    },
+    "ota/status": {
+      "type": "object",
+      "required": ["campaign_id", "state"],
+      "properties": {
+        "campaign_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "state": {
+          "type": "string",
+          "enum": [
+            "IDLE",
+            "OFFERED",
+            "DOWNLOADING",
+            "VERIFYING",
+            "READY_TO_BOOT",
+            "REBOOTING",
+            "SELF_TEST",
+            "CONFIRMED",
+            "FAILED",
+            "ROLLED_BACK"
+          ]
+        },
+        "chunks_received": { "type": "integer", "minimum": 0 },
+        "chunk_total": { "type": "integer", "minimum": 0 },
+        "error_code": { "type": ["string", "null"], "maxLength": 64 },
+        "error_message": { "type": ["string", "null"], "maxLength": 256 }
+      }
+    },
+    "ota/ack": {
+      "type": "object",
+      "required": ["campaign_id", "chunk_index", "status"],
+      "properties": {
+        "campaign_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "chunk_index": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["ok", "nack", "hash_mismatch"] }
+      }
+    }
+  }
+}

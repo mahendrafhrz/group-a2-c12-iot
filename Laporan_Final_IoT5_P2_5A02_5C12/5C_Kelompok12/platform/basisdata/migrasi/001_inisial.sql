@@ -1,0 +1,3 @@
+-- Migrasi 001: Skema inisial Platform Kelas 5C
+-- Identik dengan platform/basisdata/skema.sql untuk inisialisasi awal.
+-- Untuk migrasi lanjutan, tambahkan berkas 002_*.sql di folder ini.

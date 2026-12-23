@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+
+% Seluruh angka dan nilai teks berasal dari berkas nilai.tex
+\input{nilai.tex}
+
+\title{\textbf{Laporan Evaluasi Platform IoT Terintegrasi — Kelas 5C}\\
+\large Sistem Klasifikasi 6 Gas P2, Broker MQTT, Server OTA, Dasbor, dan Analisis Statistik}
+\author{Kelompok 12 — Kelas 5C (Teknologi IoT, Semester 5, 2026/2027)\\
+Evan Javier Firdausi Malik (2042241010) \& Mahendra Dwi Fahreza (2042241023)}
+\date{\WaktuPembangkitan}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Laporan ini dibangkitkan secara otomatis melalui rantai kueri SQL, agregasi deterministik, komputasi statistik Python/SciPy, visualisasi \texttt{gnuplot}, dan kompilasi \LaTeX{} tanpa \textit{shell escape}. Seluruh data bertanda \texttt{synthetic=true} telah disaring keluar sebelum perhitungan statistik dilakukan.
+\end{abstract}
+
+\section{Halaman Metadata \& Integritas Reproduksibilitas}
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Atribut Metadata} & \textbf{Nilai Terverifikasi} \\
+\midrule
+Periode Data Awal (WIB) & \texttt{\PeriodeAwal} \\
+Periode Data Akhir (WIB) & \texttt{\PeriodeAkhir} \\
+Waktu Pembangkitan PDF (WIB) & \texttt{\WaktuPembangkitan} \\
+Versi Pembangkit & \texttt{\VersiPembangkit} \\
+Jumlah Baris Kueri Penerimaan & \BarisPenerimaan \\
+Jumlah Baris Episode Luring & \BarisEpisode \\
+Jumlah Baris Inferensi & \BarisInferensi \\
+Jumlah Baris Latensi & \BarisLatensi \\
+Jumlah Baris Riwayat OTA & \BarisOta \\
+SHA-256 \texttt{stat.json} & \texttt{\scriptsize \StatSha} \\
+SHA-256 Berkas PDF & \textit{Lihat berkas pendamping \texttt{.pdf.sha256}} \\
+\bottomrule
+\end{tabular}
+\caption{Metadata pembangkitan laporan dan integritas hash \texttt{stat.json}.}
+\end{table}
+
+\section{Kelompok 1: Kesehatan Penerimaan Data (\textit{Ingestion})}
+Total pesan masuk yang tercatat pada periode laporan adalah \TotalMasuk{} pesan, terdiri atas \TotalDiterima{} pesan diterima, \TotalDitolak{} pesan ditolak ke tabel surat mati (laju penolakan \LajuPenolakan\%), dan \TotalDuplikat{} pesan duplikat QoS 1 yang dibuang oleh batasan keunikan basis data (laju duplikat \LajuDuplikat\%).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{gbr/01_kesehatan_penerimaan.pdf}
+\caption{Distribusi pesan diterima, ditolak, dan duplikat per perangkat.}
+\end{figure}
+
+\section{Kelompok 2: Ketersediaan Perangkat}
+Dalam jendela pengamatan berdurasi \DurasiJendelaDetik{} detik untuk \JumlahPerangkat{} perangkat terdaftar, rata-rata proporsi waktu daring mencapai \RataDaringPersen\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{gbr/02_ketersediaan_perangkat.pdf}
+\caption{Proporsi waktu daring per perangkat dalam periode pengamatan.}
+\end{figure}
+
+\section{Kelompok 3: Sebaran Hasil Inferensi}
+Tercatat sebanyak \JumlahSampelInf{} sampel inferensi non-sintetis dengan \JumlahLuarRentang{} sampel bertanda di luar rentang fisika (Aturan V8). Sebaran frekuensi label klasifikasi adalah: \SebaranLabelTeks. Ringkasan lima angka nilai numerik inferensi: minimum = \InfMin, Q1 = \InfQOne, median = \InfMedian, Q3 = \InfQThree, dan maksimum = \InfMax.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{gbr/03_sebaran_inferensi.pdf}
+\caption{Frekuensi label hasil inferensi.}
+\end{figure}
+
+\section{Kelompok 4: Kelatenan Ujung ke Ujung}
+Dari \LatSampel{} pengukuran latensi ujung ke ujung, diperoleh nilai median = \LatMedian{} ms, persentil ke-95 (p95) = \LatPFive{} ms, dan maksimum = \LatMax{} ms. Kurva Fungsi Distribusi Kumulatif (CDF) dihitung di tahap statistik (\texttt{statistik.py}) dan disajikan pada gambar berikut.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{gbr/04_cdf_latensi.pdf}
+\caption{CDF latensi ujung ke ujung yang dihitung pada tahap statistik.}
+\end{figure}
+
+\section{Kelompok 5: Ringkasan Kampanye OTA}
+Sebanyak \OtaSasaran{} kampanye OTA tercatat dalam periode pengamatan, dengan rincian: \OtaBerhasil{} berhasil (\texttt{CONFIRMED}), \OtaGagal{} gagal (\texttt{FAILED}), \OtaRollback{} melakukan \textit{rollback} (\texttt{ROLLED\_BACK}), dan \OtaAktif{} masih aktif.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{gbr/05_durasi_ota.pdf}
+\caption{Rata-rata durasi per keadaan pada siklus hidup OTA.}
+\end{figure}
+
+\section{Kelompok 6: Pembandingan Antarperangkat}
+Pengujian statistik formal membandingkan distribusi latensi antara \texttt{\UjiDevA} dan \texttt{\UjiDevB} menggunakan metode \UjiMetode{} dengan total \UjiJumlahPembandingan{} pembandingan berpasangan.
+\begin{itemize}
+\item \textbf{Hipotesis Nol:} \UjiHNol
+\item \textbf{Hipotesis Alternatif:} \UjiHSatu
+\item \textbf{Pemeriksaan Asumsi:} Uji normalitas Shapiro-Wilk menghasilkan $p_A = \UjiShapiroA$ dan $p_B = \UjiShapiroB$; uji kesamaan varians Levene menghasilkan $p = \UjiLeveneP$.
+\item \textbf{Hasil Uji \& Ukuran Efek:} Nilai $p = \UjiPValue$ (terkoreksi Holm-Bonferroni $p_{\mathrm{adj}} = \UjiPHolm$), ukuran efek Cliff's $\delta = \UjiCliffsDelta$, selisih median = \UjiSelisihMedian{} ms dengan selang kepercayaan 95\% [\UjiCIBawah, \UjiCIAtas] ms.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{gbr/06_perbandingan_perangkat.pdf}
+\caption{Pembandingan median dan IQR latensi antarperangkat.}
+\end{figure}
+
+\newpage
+\section*{Pernyataan Integritas Akademik}
+\addcontentsline{toc}{section}{Pernyataan Integritas Akademik}
+Kami yang bertanda tangan di bawah ini menyatakan dengan sungguh-sungguh bahwa seluruh artefak, kode sumber, data pengujian, dan laporan akhir Kelas 5C ini disusun dengan mematuhi lima butir integritas berikut:
+\begin{enumerate}
+\item Seluruh data statistik dan grafik pada laporan ini berasal dari kueri basis data nyata (dengan data \texttt{synthetic=true} disaring keluar) dan dihitung secara deterministik tanpa rekayasa angka manual.
+\item Seluruh angka pada dokumen \LaTeX{} disuntikkan melalui makro \texttt{nilai.tex} yang dibangkitkan otomatis dari \texttt{stat.json}, bukan diketik manual.
+\item Seluruh grafik hasil dibangkitkan secara programatis menggunakan \texttt{gnuplot} dari berkas \texttt{.dat} yang dapat direproduksi, bukan tangkapan layar dasbor.
+\item Tidak ada kredensial, kata sandi, token akses, maupun kunci privat asli yang disimpan di dalam kode sumber, berkas konfigurasi terunggah, maupun riwayat \textit{commit} Git.
+\item Setiap hasil uji integrasi dan uji fungsional telah dijalankan secara objektif dan bagian yang belum diuji dengan perangkat keras nyata diberi tanda \texttt{[PERLU VERIFIKASI]}.
+\end{enumerate}
+
+\vspace{1.5cm}
+\noindent
+\begin{tabular}{p{7cm}p{7cm}}
+Anggota 1 & Anggota 2 \\[1.6cm]
+\hrulefill & \hrulefill \\
+\textbf{Evan Javier Firdausi Malik} & \textbf{Mahendra Dwi Fahreza} \\
+NIM: 2042241010 & NIM: 2042241023 \\
+\end{tabular}
+
+\end{document}
