@@ -29,6 +29,7 @@
 \usepackage{needspace}
 \usepackage{subcaption}
 \usepackage{pdflscape}
+\usepackage{pdfpages}
 \usepackage{tikz}
 \usepackage{xstring}
 \usepackage[numbers,sort&compress]{natbib}
@@ -109,7 +110,7 @@ Mahendra Dwi Fahreza & (2042241023)\\
 \section{Lingkup Laporan}
 Laporan Evaluasi Tengah Semester (ETS) ini menggabungkan hasil akhir dua kelompok yang bekerja pada sistem yang sama untuk proyek P2 (dataset D2). Kelas 5A Kelompok 2 membangun model klasifikasi enam gas dan firmware Rust untuk ESP32. Kelas 5C Kelompok 12 membangun platform \textit{cloud} yang menerima telemetri, menjalankan \textit{update} OTA, dan membangkitkan laporan statistik. Kedua kelompok hanya terhubung melalui broker MQTT, mengikuti kontrak \textit{interface} v1.0 yang disahkan pada Bab~\ref{bab:kontrak}.
 
-Susunan laporan sebagai berikut. Bab~\ref{bab:arsitektur} menjelaskan arsitektur sistem keseluruhan beserta arsitektur masing-masing kelas. Bab~\ref{bab:kontrak} memuat kontrak MQTT dan OTA beserta lembar pengesahannya. Bab~\ref{bab:5a} dan Bab~\ref{bab:5c} menyajikan pekerjaan dan pengujian setiap kelas. Bab~\ref{bab:integrasi} merangkum sesi integrasi 21 Desember 2026 dan berita acara uji I1--I6. Bab~\ref{bab:kesimpulan} memuat kesimpulan, dan Bab~\ref{bab:integritas} memuat pernyataan integritas keempat anggota. Dokumentasi presentasi ETS dilampirkan pada Lampiran~\ref{lamp:dokumentasi}.
+Susunan laporan sebagai berikut. Bab~\ref{bab:arsitektur} menjelaskan arsitektur sistem keseluruhan beserta arsitektur masing-masing kelas. Bab~\ref{bab:kontrak} memuat kontrak MQTT dan OTA beserta lembar pengesahannya. Bab~\ref{bab:5a} dan Bab~\ref{bab:5c} menyajikan pekerjaan dan pengujian setiap kelas. Bab~\ref{bab:integrasi} merangkum sesi integrasi 21 Desember 2026 dan berita acara uji I1--I6. Bab~\ref{bab:kesimpulan} memuat kesimpulan, dan Bab~\ref{bab:integritas} memuat pernyataan integritas keempat anggota. Dokumentasi presentasi ETS dilampirkan pada Lampiran~\ref{lamp:dokumentasi}, dan laporan PDF otomatis M7 dilampirkan utuh pada Lampiran~\ref{lamp:m7}.
 
 \section{Metadata Laporan}
 \noindent\begin{tabularx}{\textwidth}{@{}L{4.6cm}Y@{}}
@@ -1712,10 +1713,10 @@ Artefak & SHA-256 \\
 \texttt{hasil/laporan\_20261221.pdf} (jalan 21 Des 15:16) & \texttt{\scriptsize e41f769c0d1d5c2693c7e93f40b7453ea4ba5842fcec854535fbd9ec0bb2a2e3} \\
 \bottomrule
 \end{tabular}
-\caption{Hash artefak \textit{pipeline} M7 (sumber: \textit{file} \texttt{.sha256} di \texttt{hasil/}).}
+\caption{Hash artefak \textit{pipeline} M7 (sumber: \textit{file} \texttt{.sha256} di \texttt{hasil/}).}\label{tab:hash-m7}
 \end{table}
 
-Kedua jalan memakai periode yang sama, tetapi \texttt{stat.json}-nya berbeda karena jalan pertama dilakukan sebelum sesi berakhir. Uji T-REP-02, yaitu dua jalan atas periode yang sudah tertutup, belum dilakukan.
+Keenam halaman \texttt{hasil/laporan\_20261224.pdf} dilampirkan utuh pada Lampiran~\ref{lamp:m7}. Kedua jalan memakai periode yang sama, tetapi \texttt{stat.json}-nya berbeda karena jalan pertama dilakukan sebelum sesi berakhir. Uji T-REP-02, yaitu dua jalan atas periode yang sudah tertutup, belum dilakukan.
 
 \subsection{Pencegahan Injeksi \LaTeX}
 
@@ -1782,7 +1783,7 @@ T-STA-02 & Angka PDF cocok dengan \texttt{.dat} & Angka laporan ini dibangkitkan
 T-STA-03 & Uji hipotesis lengkap & Tidak ada uji yang sah karena hanya satu perangkat & BELUM \\
 T-REP-01 & Satu perintah & \texttt{laporan\_otomatis/jalankan.sh} dan tombol M7 (Gambar~\ref{fig:m7-21des}) & LULUS \\
 T-REP-02 & Dua jalan menghasilkan statistik sama & Belum diuji pada periode 21 Des yang sudah tertutup & BELUM \\
-T-REP-03 & Halaman metadata & \texttt{hasil/laporan\_20261224.pdf} halaman 1 & LULUS \\
+T-REP-03 & Halaman metadata & \texttt{hasil/laporan\_20261224.pdf} halaman 1 (Lampiran~\ref{lamp:m7}, Gambar~\ref{fig:m7-hal12}) & LULUS \\
 T-SEC-01..03 & Karakter khusus, pola perintah, tanpa \textit{shell escape} & \texttt{pytest} \texttt{test\_statistics\_report\_pipeline\_and\_security} & LULUS \\
 T-SEC-04 & Arsip dan riwayat commit bebas kredensial & \texttt{test\_sec04\_no\_credentials\_in\_repo}; \texttt{.env} dan \texttt{cfg.toml} tidak pernah di-\textit{commit} & LULUS \\
 \bottomrule
@@ -2231,5 +2232,34 @@ Presentasi Evaluasi Tengah Semester (ETS) dilakukan bersama oleh Kelas 5A Kelomp
 \includegraphics[width=0.85\textwidth]{dokumentasi/presentasi_ets.jpg}
 \caption{Dokumentasi presentasi Evaluasi Tengah Semester (ETS) Kelas 5A Kelompok 2 dan Kelas 5C Kelompok 12.}
 \label{fig:dokumentasi-ets}
+\end{figure}
+\chapter{Laporan PDF Otomatis M7}
+\label{lamp:m7}
+Lampiran ini memuat keenam halaman laporan PDF yang dibangkitkan otomatis oleh pipeline M7 untuk periode 21 Desember 2026, 00:00--23:59 WIB, pada 24 Desember 2026 pukul 01.02 WIB. File ini identik dengan \path{hasil/laporan_20261224.pdf}; SHA-256 keduanya sama, yaitu \texttt{4587a63c8f9ba974\ldots} (Tabel~\ref{tab:hash-m7}). Halaman ditampilkan apa adanya, tanpa diedit.
+
+Dua angka di dalamnya adalah \textit{output} pipeline yang belum dikoreksi. Latensi median 0,20~ms pada Kelompok 4 sebenarnya adalah waktu inferensi di \textit{board}, dan proporsi \textit{online} rata-rata 34,31\% pada Kelompok 2 mencampur perangkat uji lama dengan \texttt{g02-b01} serta memakai stempel waktu LWT yang keliru. Angka yang sudah dikoreksi ada pada Subbab~\ref{sec:hasil}: latensi \textit{end-to-end} median \LatMedian~ms (batas atas) dan proporsi \textit{online} \texttt{g02-b01} \DaringPersenJendela\%. Penyebab dan rencana perbaikannya dicatat pada Subbab~\ref{sec:keterbatasan}.
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[page=1,width=0.46\textwidth]{dokumentasi/laporan_otomatis_m7.pdf}}\hfill
+\fbox{\includegraphics[page=2,width=0.46\textwidth]{dokumentasi/laporan_otomatis_m7.pdf}}
+\caption{Laporan PDF otomatis M7 halaman 1--2: halaman metadata dan integritas (periode, waktu pembangkitan, jumlah baris setiap query, SHA-256 \texttt{stat.json}) serta Kelompok 1 dan 2.}
+\label{fig:m7-hal12}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[page=3,width=0.46\textwidth]{dokumentasi/laporan_otomatis_m7.pdf}}\hfill
+\fbox{\includegraphics[page=4,width=0.46\textwidth]{dokumentasi/laporan_otomatis_m7.pdf}}
+\caption{Laporan PDF otomatis M7 halaman 3--4: sebaran label inferensi (Kelompok 3), CDF latensi versi pipeline (Kelompok 4), dan ringkasan campaign OTA (Kelompok 5).}
+\label{fig:m7-hal34}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[page=5,width=0.46\textwidth]{dokumentasi/laporan_otomatis_m7.pdf}}\hfill
+\fbox{\includegraphics[page=6,width=0.46\textwidth]{dokumentasi/laporan_otomatis_m7.pdf}}
+\caption{Laporan PDF otomatis M7 halaman 5--6: pembandingan antarperangkat (Kelompok 6, tidak dapat diuji karena hanya satu perangkat) dan pernyataan integritas yang dibangkitkan template.}
+\label{fig:m7-hal56}
 \end{figure}
 \end{document}
